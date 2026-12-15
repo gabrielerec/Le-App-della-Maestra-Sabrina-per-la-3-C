@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Il Laboratorio dell'Apostrofo - Classe Terza</title>
+  <style>
+    :root {
+      --primary: #2e7d32;
+      --primary-light: #e8f5e9;
+      --primary-border: #81c784;
+      --accent: #ef6c00;
+      --accent-light: #fff3e0;
+      --blue: #1565c0;
+      --blue-light: #e3f2fd;
+      --red: #c62828;
+      --red-light: #ffebee;
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --text: #263238;
+      --muted: #607d8b;
+      --grid-line: #dce6f1;
+      --margin-line: #f28b82;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #2e7d32 0%, #43a047 100%);
+      color: white;
+      padding: 20px 24px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 1rem;
+      opacity: 0.95;
+    }
+
+    .nav-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 22px auto 18px;
+      max-width: 900px;
+      padding: 0 16px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: white;
+      border: 2px solid var(--primary-border);
+      color: var(--primary);
+      padding: 12px 22px;
+      border-radius: 30px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .tab-btn:hover {
+      background: var(--primary-light);
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      box-shadow: 0 4px 10px rgba(46, 125, 50, 0.28);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e0e7e3;
+    }
+
+    .card h2 {
+      color: var(--primary);
+      margin-bottom: 14px;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* SEZIONE 1: RIPASSO */
+    .mascot-box {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      background: var(--primary-light);
+      border: 2px dashed var(--primary-border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .apostrophe-mascot {
+      width: 110px;
+      height: 150px;
+      flex-shrink: 0;
+      margin: 0 auto;
+    }
+
+    .mascot-speech {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .mascot-speech h3 {
+      color: var(--primary);
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+
+    .rule-highlight {
+      background: #fffde7;
+      border-left: 5px solid #fbc02d;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-top: 10px;
+      font-size: 1.05rem;
+    }
+
+    .interactive-examples {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .example-flip {
+      background: #f9fbf9;
+      border: 2px solid #cfd8dc;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      user-select: none;
+    }
+
+    .example-flip:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .example-flip .before {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--red);
+    }
+
+    .example-flip .after {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 8px;
+      display: none;
+    }
+
+    .example-flip.revealed .after {
+      display: block;
+    }
+
+    .example-flip .hint {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .un-comparison {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-top: 12px;
+    }
+
+    .un-box {
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .un-box.masc {
+      background: var(--blue-light);
+      border: 2px solid #90caf9;
+    }
+
+    .un-box.fem {
+      background: var(--accent-light);
+      border: 2px solid #ffcc80;
+    }
+
+    .un-box h3 {
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    .un-box.masc h3 { color: var(--blue); }
+    .un-box.fem h3 { color: var(--accent); }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      background: white;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    /* SEZIONE 2: GIOCHI INTERATTIVI */
+    .scoreboard {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #263238;
+      color: white;
+      padding: 14px 20px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .score-pill {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .game-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid #eceff1;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .game-item:last-child {
+      border-bottom: none;
+    }
+
+    .word-prompt {
+      font-size: 1.25rem;
+      font-weight: 700;
+      min-width: 170px;
+    }
+
+    .choice-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .choice-btn {
+      padding: 8px 18px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border: 2px solid #cfd8dc;
+      background: white;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--blue);
+      background: var(--blue-light);
+    }
+
+    .choice-btn.correct {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .choice-btn.wrong {
+      background: var(--red);
+      color: white;
+      border-color: var(--red);
+    }
+
+    .type-input {
+      padding: 8px 12px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      border: 2px solid #b0bec5;
+      border-radius: 10px;
+      width: 200px;
+    }
+
+    .type-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .apostrophe-key {
+      background: var(--accent-light);
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 1.2rem;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .check-btn {
+      background: var(--blue);
+      color: white;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .check-btn:hover {
+      background: #0d47a1;
+    }
+
+    .feedback-icon {
+      font-size: 1.2rem;
+      font-weight: 700;
+      min-width: 110px;
+    }
+
+    .intruder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .intruder-card {
+      padding: 14px;
+      border: 2px solid #cfd8dc;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: #fafafa;
+      transition: all 0.2s;
+    }
+
+    .intruder-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .intruder-card.found-error {
+      background: #ffebee;
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .intruder-card.safe-word {
+      background: #e8f5e9;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* SEZIONE 3: QUADERNO DA COPIARE */
+    .notebook-toolbar {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: opacity 0.2s;
+    }
+
+    .action-btn:hover {
+      opacity: 0.9;
+    }
+
+    .btn-shuffle { background: var(--accent); color: white; }
+    .btn-solutions { background: var(--blue); color: white; }
+    .btn-print { background: var(--primary); color: white; }
+
+    .notebook-sheet {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(to right, transparent 54px, var(--margin-line) 54px, var(--margin-line) 56px, transparent 56px),
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px, 24px 24px;
+      border: 1px solid #cfd8dc;
+      border-radius: 12px;
+      padding: 32px 28px 36px 74px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .notebook-header {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 8px;
+      margin-bottom: 22px;
+      font-weight: 700;
+      color: var(--primary);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .notebook-title {
+      text-align: center;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+    }
+
+    .copy-exercise {
+      margin-bottom: 28px;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 14px 16px;
+      border-radius: 10px;
+      border-left: 4px solid var(--primary);
+    }
+
+    .copy-exercise h3 {
+      color: var(--blue);
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .copy-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px 20px;
+      list-style: none;
+      font-size: 1.12rem;
+    }
+
+    .copy-list li {
+      padding: 4px 0;
+    }
+
+    .solution-text {
+      display: none;
+      color: var(--primary);
+      font-weight: 800;
+      background: var(--primary-light);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-left: 6px;
+    }
+
+    .show-solutions .solution-text {
+      display: inline-block;
+    }
+
+    .sentences-list {
+      list-style: decimal;
+      padding-left: 22px;
+      font-size: 1.12rem;
+    }
+
+    .sentences-list li {
+      margin-bottom: 10px;
+    }
+
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+      header, .nav-tabs, .notebook-toolbar, #sezione-ripasso, #sezione-giochi {
+        display: none !important;
+      }
+      #sezione-quaderno {
+        display: block !important;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .notebook-sheet {
+        box-shadow: none;
+        border: none;
+        padding: 15px 15px 15px 65px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>✏️ Il Laboratorio dell'Apostrofo</h1>
+    <p>Ripasso interattivo, giochi alla LIM ed esercizi da copiare sul quaderno</p>
+  </header>
+
+  <nav class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('ripasso', this)">1. Ripasso Veloce</button>
+    <button class="tab-btn" onclick="switchTab('giochi', this)">2. Giochi alla LIM</button>
+    <button class="tab-btn" onclick="switchTab('quaderno', this)">3. Esercizi sul Quaderno</button>
+  </nav>
+
+  <main class="container">
+
+    <!-- SEZIONE 1: RIPASSO -->
+    <section id="sezione-ripasso" class="section active">
+      <div class="card">
+        <h2>🌟 Chi è l'apostrofo?</h2>
+        <div class="mascot-box">
+          <svg class="apostrophe-mascot" viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
+            <path d="M60 15 C32 15, 15 35, 15 62 C15 88, 35 103, 58 103 C57 122, 46 136, 30 146 L48 152 C78 134, 98 104, 98 62 C98 32, 82 15, 60 15 Z" fill="#aed581" stroke="#33691e" stroke-width="4"/>
+            <circle cx="48" cy="48" r="8" fill="white" stroke="#263238" stroke-width="2.5"/>
+            <circle cx="72" cy="48" r="8" fill="white" stroke="#263238" stroke-width="2.5"/>
+            <circle cx="50" cy="48" r="3.5" fill="#263238"/>
+            <circle cx="74" cy="48" r="3.5" fill="#263238"/>
+            <path d="M45 72 Q60 88 75 72" fill="none" stroke="#263238" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+          <div class="mascot-speech">
+            <h3>«Ciao! Io sono l'apostrofo!»</h3>
+            <p>Quando due vocali si incontrano una di fronte all'altra, la prima vocale cade e io prendo il suo posto! Questa magia si chiama <strong>ELISIONE</strong>.</p>
+            <div class="rule-highlight">
+              💡 <strong>Ricorda:</strong> L'apostrofo è come una piccola lacrima che resta al posto della vocale che è andata via.
+            </div>
+          </div>
+        </div>
+
+        <h3>👆 Clicca sulle carte per vedere l'elisione in azione:</h3>
+        <div class="interactive-examples">
+          <div class="example-flip" onclick="this.classList.toggle('revealed')">
+            <div class="before">L<span style="text-decoration: underline;">A</span> ANCORA</div>
+            <div class="after">➔ L’ANCORA</div>
+            <div class="hint">(Tocca per trasformare)</div>
+          </div>
+          <div class="example-flip" onclick="this.classList.toggle('revealed')">
+            <div class="before">L<span style="text-decoration: underline;">O</span> OROLOGIO</div>
+            <div class="after">➔ L’OROLOGIO</div>
+            <div class="hint">(Tocca per trasformare)</div>
+          </div>
+          <div class="example-flip" onclick="this.classList.toggle('revealed')">
+            <div class="before">UN<span style="text-decoration: underline;">A</span> ISOLA</div>
+            <div class="after">➔ UN’ISOLA</div>
+            <div class="hint">(Tocca per trasformare)</div>
+          </div>
+          <div class="example-flip" onclick="this.classList.toggle('revealed')">
+            <div class="before">D<span style="text-decoration: underline;">I</span> ERBA</div>
+            <div class="after">➔ D’ERBA</div>
+            <div class="hint">(Tocca per trasformare)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>⚖️ La sfida: UN oppure UN’?</h2>
+        <p>Fai molta attenzione al genere del nome che segue:</p>
+        <div class="un-comparison">
+          <div class="un-box masc">
+            <h3>🔵 Maschile: MAI l'apostrofo!</h3>
+            <p>Davanti ai nomi maschili si scrive sempre <strong>UN</strong> senza apostrofo, perché <em>un</em> esiste già ed è completo.</p>
+            <div class="tag-list">
+              <span class="tag">un albero</span>
+              <span class="tag">un orso</span>
+              <span class="tag">un elefante</span>
+              <span class="tag">un amico</span>
+            </div>
+          </div>
+          <div class="un-box fem">
+            <h3>🟠 Femminile: SÌ all'apostrofo!</h3>
+            <p>Davanti ai nomi femminili che iniziano per vocale, <strong>UNA</strong> perde la <strong>A</strong> e diventa <strong>UN’</strong>.</p>
+            <div class="tag-list">
+              <span class="tag">un’ape</span>
+              <span class="tag">un’oca</span>
+              <span class="tag">un’estate</span>
+              <span class="tag">un’amica</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE 2: GIOCHI INTERATTIVI -->
+    <section id="sezione-giochi" class="section">
+      <div class="scoreboard">
+        <div>🎯 <strong>Allenamento di Classe</strong></div>
+        <div class="score-pill">Punti: <span id="score-val">0</span> / <span id="total-val">13</span></div>
+        <button class="choice-btn" style="padding: 6px 14px; font-size: 0.95rem;" onclick="resetGames()">🔄 Ricomincia Giochi</button>
+      </div>
+
+      <!-- Gioco 1 -->
+      <div class="card">
+        <h2>1️⃣ Scegli la forma giusta (UN o UN’)</h2>
+        <div id="game1-container"></div>
+      </div>
+
+      <!-- Gioco 2 -->
+      <div class="card">
+        <h2>2️⃣ Trasforma con l'apostrofo</h2>
+        <p style="margin-bottom: 12px; color: var(--muted);">Scrivi la parola con l'apostrofo. Puoi usare il tasto arancione <strong>’</strong> se non lo trovi sulla tastiera!</p>
+        <div id="game2-container"></div>
+      </div>
+
+      <!-- Gioco 3 -->
+      <div class="card">
+        <h2>3️⃣ Caccia all'intruso!</h2>
+        <p>Clicca solo sulle <strong>4 parole scritte in modo SBAGLIATO</strong> (quelle che non vogliono l'apostrofo):</p>
+        <div class="intruder-grid" id="game3-container"></div>
+      </div>
+    </section>
+
+    <!-- SEZIONE 3: ESERCIZI SUL QUADERNO -->
+    <section id="sezione-quaderno" class="section">
+      <div class="notebook-toolbar">
+        <button class="action-btn btn-shuffle" onclick="generateNotebookExercises()">🎲 Cambia Parole</button>
+        <button class="action-btn btn-solutions" onclick="toggleSolutions()">👁️ Mostra / Nascondi Soluzioni</button>
+        <button class="action-btn btn-print" onclick="window.print()">🖨️ Stampa Scheda</button>
+      </div>
+
+      <div class="notebook-sheet" id="notebook-sheet">
+        <div class="notebook-header">
+          <span>Data: ___________________________</span>
+          <span>Classe 3ª • Ortografia</span>
+        </div>
+
+        <div class="notebook-title">L’apostrofo e l’elisione</div>
+
+        <!-- Esercizio 1 da copiare -->
+        <div class="copy-exercise">
+          <h3>1. Copia sul quaderno e riscrivi usando l’apostrofo (elisione):</h3>
+          <ul class="copy-list" id="copy-ex-1"></ul>
+        </div>
+
+        <!-- Esercizio 2 da copiare -->
+        <div class="copy-exercise">
+          <h3>2. Copia e completa con UN (maschile) oppure UN’ (femminile):</h3>
+          <ul class="copy-list" id="copy-ex-2"></ul>
+        </div>
+
+        <!-- Esercizio 3 da copiare -->
+        <div class="copy-exercise">
+          <h3>3. Copia le frasi sul quaderno e correggi gli errori con l’apostrofo:</h3>
+          <ol class="sentences-list" id="copy-ex-3"></ol>
+        </div>
+
+        <!-- Esercizio 4 da copiare -->
+        <div class="copy-exercise">
+          <h3>4. Inventa tu!</h3>
+          <p style="font-size: 1.1rem;">Scegli <strong>3 parole con l’apostrofo</strong> dagli esercizi precedenti e scrivi sul quaderno una frase per ciascuna.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Navigazione Tab
+    function switchTab(tabName, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('sezione-' + tabName).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    // Dati Giochi
+    let score = 0;
+    function updateScore(delta) {
+      score += delta;
+      document.getElementById('score-val').textContent = score;
+    }
+
+    const game1Data = [
+      { word: "___ aquila", options: ["un", "un’"], answer: "un’" },
+      { word: "___ istrice", options: ["un", "un’"], answer: "un" },
+      { word: "___ arancia", options: ["un", "un’"], answer: "un’" },
+      { word: "___ ombrello", options: ["un", "un’"], answer: "un" },
+      { word: "___ idea", options: ["un", "un’"], answer: "un’" }
+    ];
+
+    const game2Data = [
+      { prompt: "lo albero", answer: "l'albero" },
+      { prompt: "la erba", answer: "l'erba" },
+      { prompt: "una onda", answer: "un'onda" },
+      { prompt: "dello oro", answer: "dell'oro" }
+    ];
+
+    const game3Data = [
+      { text: "un’amico", isError: true },
+      { text: "l’ape", isError: false },
+      { text: "un’elefante", isError: true },
+      { text: "un’oca", isError: false },
+      { text: "un’orso", isError: true },
+      { text: "l’isola", isError: false },
+      { text: "un’albero", isError: true },
+      { text: "dell’acqua", isError: false }
+    ];
+
+    function renderGames() {
+      score = 0;
+      document.getElementById('score-val').textContent = 0;
+
+      // Render Gioco 1
+      const g1 = document.getElementById('game1-container');
+      g1.innerHTML = '';
+      game1Data.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'game-item';
+        row.innerHTML = `
+          <div class="word-prompt">${item.word}</div>
+          <div class="choice-group">
+            ${item.options.map(opt => `<button class="choice-btn" onclick="checkChoice(this, '${opt}', '${item.answer}')">${opt}</button>`).join('')}
+          </div>
+          <div class="feedback-icon" id="fb1-${idx}"></div>
+        `;
+        g1.appendChild(row);
+      });
+
+      // Render Gioco 2
+      const g2 = document.getElementById('game2-container');
+      g2.innerHTML = '';
+      game2Data.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'game-item';
+        row.innerHTML = `
+          <div class="word-prompt">${item.prompt} ➔</div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <input type="text" class="type-input" id="inp2-${idx}" placeholder="Scrivi qui...">
+            <button type="button" class="apostrophe-key" title="Inserisci apostrofo" onclick="insertApostrophe('inp2-${idx}')">’</button>
+            <button type="button" class="check-btn" onclick="checkTyped(${idx}, '${item.answer}')">Controlla</button>
+          </div>
+          <div class="feedback-icon" id="fb2-${idx}"></div>
+        `;
+        g2.appendChild(row);
+      });
+
+      // Render Gioco 3
+      const g3 = document.getElementById('game3-container');
+      g3.innerHTML = '';
+      game3Data.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'intruder-card';
+        card.textContent = item.text;
+        card.onclick = function() {
+          if (this.dataset.done) return;
+          this.dataset.done = "true";
+          if (item.isError) {
+            this.classList.add('found-error');
+            this.innerHTML = `${item.text}<br><small>❌ Errore trovato!</small>`;
+            updateScore(1);
+          } else {
+            this.classList.add('safe-word');
+            this.innerHTML = `${item.text}<br><small>✅ È corretta!</small>`;
+          }
+        };
+        g3.appendChild(card);
+      });
+    }
+
+    function checkChoice(btn, chosen, correct) {
+      const parent = btn.parentElement;
+      const buttons = parent.querySelectorAll('button');
+      const fb = parent.nextElementSibling;
+      buttons.forEach(b => b.disabled = true);
+
+      if (chosen === correct) {
+        btn.classList.add('correct');
+        fb.textContent = "⭐ Bravissimo!";
+        fb.style.color = "var(--primary)";
+        updateScore(1);
+      } else {
+        btn.classList.add('wrong');
+        buttons.forEach(b => {
+          if (b.textContent === correct) b.classList.add('correct');
+        });
+        fb.textContent = "Riprova la prossima!";
+        fb.style.color = "var(--red)";
+      }
+    }
+
+    function insertApostrophe(inputId) {
+      const inp = document.getElementById(inputId);
+      inp.value += "’";
+      inp.focus();
+    }
+
+    function normalizeApos(str) {
+      return str.trim().toLowerCase().replace(/[’`']/g, "'").replace(/\s+/g, " ");
+    }
+
+    function checkTyped(idx, correct) {
+      const inp = document.getElementById(`inp2-${idx}`);
+      const fb = document.getElementById(`fb2-${idx}`);
+      if (inp.disabled) return;
+
+      const userVal = normalizeApos(inp.value);
+      const targetVal = normalizeApos(correct);
+
+      if (userVal === targetVal) {
+        inp.disabled = true;
+        inp.style.borderColor = "var(--primary)";
+        inp.style.background = "var(--primary-light)";
+        fb.textContent = "⭐ Esatto!";
+        fb.style.color = "var(--primary)";
+        updateScore(1);
+      } else {
+        inp.style.borderColor = "var(--red)";
+        fb.textContent = "❌ Controlla!";
+        fb.style.color = "var(--red)";
+      }
+    }
+
+    function resetGames() {
+      renderGames();
+    }
+
+    // Dati Esercizi da Copiare sul Quaderno
+    const poolEx1 = [
+      { q: "lo orso", a: "l’orso" },
+      { q: "la isola", a: "l’isola" },
+      { q: "lo imbuto", a: "l’imbuto" },
+      { q: "la edera", a: "l’edera" },
+      { q: "una altalena", a: "un’altalena" },
+      { q: "dello olio", a: "dell’olio" },
+      { q: "alla ombra", a: "all’ombra" },
+      { q: "di inverno", a: "d’inverno" },
+      { q: "lo ascensore", a: "l’ascensore" },
+      { q: "la uscita", a: "l’uscita" },
+      { q: "una amica", a: "un’amica" },
+      { q: "sulla erba", a: "sull’erba" }
+    ];
+
+    const poolEx2 = [
+      { q: "_____ ape operaia", a: "un’ape" },
+      { q: "_____ elefante grigio", a: "un elefante" },
+      { q: "_____ oca bianca", a: "un’oca" },
+      { q: "_____ orologio d’oro", a: "un orologio" },
+      { q: "_____ insalata fresca", a: "un’insalata" },
+      { q: "_____ aquilone colorato", a: "un aquilone" },
+      { q: "_____ onda altissima", a: "un’onda" },
+      { q: "_____ elicottero veloce", a: "un elicottero" },
+      { q: "_____ edicola in piazza", a: "un’edicola" },
+      { q: "_____ ombrello rosso", a: "un ombrello" }
+    ];
+
+    const poolEx3 = [
+      {
+        q: "La ape vola sopra la erba del prato.",
+        a: "L’ape vola sopra l’erba del prato."
+      },
+      {
+        q: "Ho visto un’orso bruno vicino a un’albero.",
+        a: "Ho visto un orso bruno vicino a un albero."
+      },
+      {
+        q: "Lo istrice si nasconde dietro una ortica.",
+        a: "L’istrice si nasconde dietro un’ortica."
+      },
+      {
+        q: "Mio zio ha comprato un’automobile nuova e un’orologio.",
+        a: "Mio zio ha comprato un’automobile nuova e un orologio."
+      },
+      {
+        q: "Alla alba il gallo canta nel cortile della fattoria.",
+        a: "All’alba il gallo canta nel cortile della fattoria."
+      },
+      {
+        q: "Un’uccellino ha fatto il nido su una acacia.",
+        a: "Un uccellino ha fatto il nido su un’acacia."
+      }
+    ];
+
+    function shuffleArray(arr) {
+      return [...arr].sort(() => Math.random() - 0.5);
+    }
+
+    function generateNotebookExercises() {
+      const ex1 = shuffleArray(poolEx1).slice(0, 8);
+      const ex2 = shuffleArray(poolEx2).slice(0, 8);
+      const ex3 = shuffleArray(poolEx3).slice(0, 4);
+
+      document.getElementById('copy-ex-1').innerHTML = ex1
+        .map(item => `<li>• ${item.q} ➔ ___________ <span class="solution-text">${item.a}</span></li>`)
+        .join('');
+
+      document.getElementById('copy-ex-2').innerHTML = ex2
+        .map(item => `<li>• ${item.q} <span class="solution-text">${item.a}</span></li>`)
+        .join('');
+
+      document.getElementById('copy-ex-3').innerHTML = ex3
+        .map(item => `<li>${item.q}<br><span class="solution-text">➔ ${item.a}</span></li>`)
+        .join('');
+    }
+
+    function toggleSolutions() {
+      document.getElementById('notebook-sheet').classList.toggle('show-solutions');
+    }
+
+    // Inizializzazione
+    renderGames();
+    generateNotebookExercises();
+  </script>
+</body>
+</html>

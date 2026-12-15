@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ripasso di Storia - Classe 3ª Primaria</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600;700;800&display=swap');
+
+        :root {
+            --bg-cream: #FFFDF7;
+            --primary-orange: #FF8C42;
+            --primary-teal: #2EC4B6;
+            --primary-purple: #8338EC;
+            --primary-blue: #3A86FF;
+            --primary-green: #38B000;
+            --primary-yellow: #FFBE0B;
+            --text-dark: #2B2D42;
+            --card-shadow: 0 8px 20px rgba(43, 45, 66, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, #FF9F1C 0%, #FFBF69 100%);
+            color: white;
+            text-align: center;
+            padding: 35px 25px;
+            border-radius: 24px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 35px;
+            border: 4px solid #fff;
+        }
+
+        header h1 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2.4rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.12);
+        }
+
+        header p {
+            font-size: 1.15rem;
+            font-weight: 700;
+            opacity: 0.95;
+        }
+
+        .section-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.8rem;
+            color: var(--text-dark);
+            margin: 40px 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title span.badge {
+            background: var(--primary-blue);
+            color: white;
+            font-size: 1rem;
+            padding: 4px 14px;
+            border-radius: 20px;
+        }
+
+        /* CONFRONTO STUDIOSI */
+        .scholars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 35px;
+        }
+
+        .scholar-card {
+            background: white;
+            border-radius: 22px;
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+            border-top: 8px solid var(--primary-orange);
+            transition: transform 0.2s;
+        }
+
+        .scholar-card.paleo {
+            border-top-color: var(--primary-teal);
+        }
+
+        .scholar-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .scholar-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .scholar-icon {
+            font-size: 3rem;
+            background: #FFF3E0;
+            width: 72px;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 18px;
+        }
+
+        .scholar-card.paleo .scholar-icon {
+            background: #E0F7FA;
+        }
+
+        .scholar-header h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.55rem;
+            color: #D96B27;
+        }
+
+        .scholar-card.paleo .scholar-header h2 {
+            color: #1B998B;
+        }
+
+        .scholar-list {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .scholar-list li {
+            margin-bottom: 10px;
+            padding-left: 28px;
+            position: relative;
+            font-size: 1.05rem;
+        }
+
+        .scholar-list li::before {
+            content: "✔";
+            position: absolute;
+            left: 0;
+            color: var(--primary-orange);
+            font-weight: 800;
+        }
+
+        .scholar-card.paleo .scholar-list li::before {
+            color: var(--primary-teal);
+        }
+
+        .trick-box {
+            background: #FFF8E7;
+            border-left: 5px solid var(--primary-yellow);
+            padding: 12px 15px;
+            border-radius: 12px;
+            font-size: 0.98rem;
+            margin-top: 15px;
+        }
+
+        .scholar-card.paleo .trick-box {
+            background: #E8F8F5;
+            border-left-color: var(--primary-teal);
+        }
+
+        /* LE 5 ERE GEOLOGICHE */
+        .eras-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .era-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px 25px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            border-left: 10px solid #ccc;
+        }
+
+        .era-1 { border-left-color: #EF476F; }
+        .era-2 { border-left-color: #06D6A0; }
+        .era-3 { border-left-color: #118AB2; }
+        .era-4 { border-left-color: #FF9F1C; }
+        .era-5 { border-left-color: #8338EC; }
+
+        .era-number {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            min-width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 4px;
+        }
+
+        .era-1 .era-number { background: #EF476F; }
+        .era-2 .era-number { background: #06D6A0; }
+        .era-3 .era-number { background: #118AB2; }
+        .era-4 .era-number { background: #FF9F1C; }
+        .era-5 .era-number { background: #8338EC; }
+
+        .era-content h3 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.35rem;
+            margin-bottom: 6px;
+        }
+
+        .era-tag {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 12px;
+            background: #F1F3F5;
+            color: #495057;
+            margin-bottom: 8px;
+        }
+
+        /* MINI QUIZ INTERATTIVO */
+        .quiz-box {
+            background: #EEF4FF;
+            border: 3px dashed #3A86FF;
+            border-radius: 24px;
+            padding: 28px;
+            margin: 40px 0;
+        }
+
+        .quiz-question {
+            background: white;
+            padding: 18px;
+            border-radius: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+        }
+
+        .quiz-question p {
+            font-weight: 800;
+            font-size: 1.08rem;
+            margin-bottom: 10px;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .quiz-btn {
+            background: #F8F9FA;
+            border: 2px solid #DEE2E6;
+            border-radius: 12px;
+            padding: 8px 16px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quiz-btn:hover {
+            background: #E9ECEF;
+        }
+
+        .quiz-btn.correct {
+            background: #D8F3DC;
+            border-color: #2D6A4F;
+            color: #1B4332;
+        }
+
+        .quiz-btn.wrong {
+            background: #FFE5EC;
+            border-color: #C9184A;
+            color: #800F2F;
+        }
+
+        #quiz-score {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.25rem;
+            color: #1D3557;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        /* SCHEDA DA RICOPIARE SUL QUADERNO */
+        .notebook-sheet {
+            background: white;
+            border: 3px solid #2B2D42;
+            border-radius: 20px;
+            padding: 35px;
+            margin-top: 40px;
+            position: relative;
+            box-shadow: var(--card-shadow);
+            background-image: linear-gradient(#E5E5F7 1px, transparent 1px);
+            background-size: 100% 32px;
+        }
+
+        .notebook-header {
+            background: white;
+            border: 2px solid #2B2D42;
+            border-radius: 14px;
+            padding: 15px 20px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .notebook-header h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.5rem;
+            color: #2B2D42;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-action {
+            background: var(--primary-purple);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: opacity 0.2s;
+        }
+
+        .btn-action.print-btn {
+            background: var(--primary-green);
+        }
+
+        .btn-action:hover {
+            opacity: 0.9;
+        }
+
+        .exercise-block {
+            background: rgba(255, 255, 255, 0.94);
+            border: 2px solid #CED4DA;
+            border-radius: 14px;
+            padding: 18px 22px;
+            margin-bottom: 22px;
+        }
+
+        .exercise-block h3 {
+            font-family: 'Fredoka', sans-serif;
+            color: #3A86FF;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .word-bank {
+            background: #FFF3CD;
+            border: 2px dashed #FFCA2C;
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        .copy-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            background: white;
+        }
+
+        .copy-table th, .copy-table td {
+            border: 2px solid #2B2D42;
+            padding: 12px;
+            text-align: left;
+            width: 50%;
+        }
+
+        .copy-table th {
+            background: #F1F3F5;
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .lines-area {
+            margin-top: 10px;
+        }
+
+        .write-line {
+            border-bottom: 2px dotted #8D99AE;
+            height: 28px;
+            margin-bottom: 6px;
+        }
+
+        .vf-list {
+            list-style: none;
+        }
+
+        .vf-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px dashed #DEE2E6;
+            gap: 12px;
+        }
+
+        .vf-boxes {
+            font-weight: 800;
+            white-space: nowrap;
+            font-family: monospace;
+            font-size: 1.1rem;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #2B2D42;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            display: none;
+            z-index: 1000;
+        }
+
+        /* STILE PER LA STAMPA SOLO SCHEDA */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #scheda-quaderno, #scheda-quaderno * {
+                visibility: visible;
+            }
+            #scheda-quaderno {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                border: none;
+                box-shadow: none;
+                background: white !important;
+                padding: 0;
+                margin: 0;
+            }
+            .action-buttons {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🌍 Viaggio nella Storia della Terra! 🦖</h1>
+        <p>Ripasso facile per la Classe 3ª: gli Studiosi del Passato e le 5 Ere Geologiche</p>
+    </header>
+
+    <!-- SEZIONE 1: ARCHEO vs PALEO -->
+    <h2 class="section-title"><span class="badge">Parte 1</span> Chi studia il passato?</h2>
+    <div class="scholars-grid">
+        <!-- ARCHEOLOGO -->
+        <div class="scholar-card">
+            <div class="scholar-header">
+                <div class="scholar-icon">🏺</div>
+                <div>
+                    <h2>L'Archeologo</h2>
+                    <small>Lo studioso delle tracce dell'UOMO</small>
+                </div>
+            </div>
+            <ul class="scholar-list">
+                <li><strong>Cosa studia:</strong> i resti lasciati dagli esseri umani del passato (vasi, monete, armi, gioielli, case, tombe, pitture).</li>
+                <li><strong>Come si chiamano i suoi reperti:</strong> <em>reperti archeologici</em> o <em>fonti materiali</em>.</li>
+                <li><strong>Gli attrezzi del mestiere:</strong> cazzuola, pennelli delicati, setaccio, paletta e taccuino per disegnare gli scavi.</li>
+            </ul>
+            <div class="trick-box">
+                💡 <strong>Trucco per ricordare:</strong> L'archeologo cerca ciò che ha costruito o usato <strong>l'uomo</strong>!
+            </div>
+        </div>
+
+        <!-- PALEONTOLOGO -->
+        <div class="scholar-card paleo">
+            <div class="scholar-header">
+                <div class="scholar-icon">🦴</div>
+                <div>
+                    <h2>Il Paleontologo</h2>
+                    <small>Lo studioso dei FOSSILI</small>
+                </div>
+            </div>
+            <ul class="scholar-list">
+                <li><strong>Cosa studia:</strong> i <strong>fossili</strong>, cioè i resti o le impronte di animali e piante vissuti milioni di anni fa (come dinosauri, ammoniti, felci).</li>
+                <li><strong>Dove lavora:</strong> scava nelle rocce e poi ricostruisce gli scheletri in laboratorio e nei musei.</li>
+                <li><strong>Gli attrezzi del mestiere:</strong> martello da geologo, scalpello, pennelli e lente d'ingrandimento.</li>
+            </ul>
+            <div class="trick-box">
+                💡 <strong>Trucco per ricordare:</strong> Il paleontologo studia la vita antica di <strong>piante e animali</strong> (prima e insieme all'uomo)!
+            </div>
+        </div>
+    </div>
+
+    <!-- SEZIONE 2: LE 5 ERE -->
+    <h2 class="section-title"><span class="badge">Parte 2</span> Le 5 Ere della nascita della Terra</h2>
+    <div class="eras-timeline">
+        <div class="era-card era-1">
+            <div class="era-number">1</div>
+            <div class="era-content">
+                <h3>Era Arcaica (o Pre-cambriana)</h3>
+                <span class="era-tag">Circa 4,5 miliardi di anni fa</span>
+                <p>La Terra all'inizio era una palla infuocata piena di vulcani. Poi si raffreddò, nacquero gli oceani e nell'acqua comparvero le <strong>prime forme di vita</strong>: piccolissimi batteri e alghe unicellulari.</p>
+            </div>
+        </div>
+
+        <div class="era-card era-2">
+            <div class="era-number">2</div>
+            <div class="era-content">
+                <h3>Era Primaria (o Paleozoica)</h3>
+                <span class="era-tag">La vita conquista il mare e la terra</span>
+                <p>Nei mari compaiono spugne, meduse, trilobiti e i <strong>primi pesci</strong>. Sulla terraferma nascono le prime piante (felci giganti), gli insetti e i <strong>primi anfibi e rettili</strong>.</p>
+            </div>
+        </div>
+
+        <div class="era-card era-3">
+            <div class="era-number">3</div>
+            <div class="era-content">
+                <h3>Era Secondaria (o Mesozoica)</h3>
+                <span class="era-tag">L'era dei Dinosauri!</span>
+                <p>È il regno dei grandi rettili: i <strong>dinosauri</strong> dominano la terra (Tyrannosaurus, Triceratopo), i mari (ittiosauri) e il cielo (pterosauri). Compaiono anche i primi uccelli e i primi piccoli mammiferi. Alla fine dell'era i dinosauri si estinguono.</p>
+            </div>
+        </div>
+
+        <div class="era-card era-4">
+            <div class="era-number">4</div>
+            <div class="era-content">
+                <h3>Era Terziaria (o Cenozoica)</h3>
+                <span class="era-tag">L'era dei Mammiferi</span>
+                <p>Scomparsi i dinosauri, sulla Terra si diffondono tantissimi <strong>mammiferi</strong> (elefanti antichi, tigri dai denti a sciabola, balene) e piante con fiori. Compaiono anche le prime scimmie antropomorfe e gli <strong>Australopitechi</strong>.</p>
+            </div>
+        </div>
+
+        <div class="era-card era-5">
+            <div class="era-number">5</div>
+            <div class="era-content">
+                <h3>Era Quaternaria (o Neozoica)</h3>
+                <span class="era-tag">L'era dell'Uomo (fino a oggi!)</span>
+                <p>Il clima diventa molto freddo (ci sono le <strong>glaciazioni</strong>, con mammut e rinoceronti lanosi). Compare finalmente il genere <strong>Homo</strong> (l'uomo), che impara a costruire strumenti, accendere il fuoco e popolare tutta la Terra.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEZIONE 3: MINI QUIZ INTERATTIVO -->
+    <div class="quiz-box">
+        <h2 class="section-title" style="margin-top: 0;"><span class="badge">Mettiti alla prova!</span> Mini-Quiz Veloce</h2>
+        <p style="margin-bottom: 18px;">Clicca sulla risposta giusta per vedere se ti ricordi tutto:</p>
+
+        <div class="quiz-question" data-answered="false">
+            <p>1. Chi studia un antico vaso di terracotta e delle monete romane?</p>
+            <div class="quiz-options">
+                <button class="quiz-btn" onclick="checkAnswer(this, true)">L'archeologo</button>
+                <button class="quiz-btn" onclick="checkAnswer(this, false)">Il paleontologo</button>
+            </div>
+        </div>
+
+        <div class="quiz-question" data-answered="false">
+            <p>2. In quale era vissero i grandi dinosauri?</p>
+            <div class="quiz-options">
+                <button class="quiz-btn" onclick="checkAnswer(this, false)">Era Arcaica</button>
+                <button class="quiz-btn" onclick="checkAnswer(this, true)">Era Secondaria</button>
+                <button class="quiz-btn" onclick="checkAnswer(this, false)">Era Quaternaria</button>
+            </div>
+        </div>
+
+        <div class="quiz-question" data-answered="false">
+            <p>3. Dove nacquero le primissime forme di vita nell'Era Arcaica?</p>
+            <div class="quiz-options">
+                <button class="quiz-btn" onclick="checkAnswer(this, false)">Sulle montagne</button>
+                <button class="quiz-btn" onclick="checkAnswer(this, true)">Nell'acqua degli oceani</button>
+                <button class="quiz-btn" onclick="checkAnswer(this, false)">Nei deserti</button>
+            </div>
+        </div>
+
+        <div class="quiz-question" data-answered="false">
+            <p>4. Cosa studia il paleontologo?</p>
+            <div class="quiz-options">
+                <button class="quiz-btn" onclick="checkAnswer(this, true)">I fossili di animali e piante antiche</button>
+                <button class="quiz-btn" onclick="checkAnswer(this, false)">I castelli e le armature dei cavalieri</button>
+            </div>
+        </div>
+
+        <div class="quiz-question" data-answered="false">
+            <p>5. In quale era compare l'Uomo (genere Homo)?</p>
+            <div class="quiz-options">
+                <button class="quiz-btn" onclick="checkAnswer(this, false)">Era Primaria</button>
+                <button class="quiz-btn" onclick="checkAnswer(this, false)">Era Terziaria</button>
+                <button class="quiz-btn" onclick="checkAnswer(this, true)">Era Quaternaria</button>
+            </div>
+        </div>
+
+        <div id="quiz-score"></div>
+    </div>
+
+    <!-- SEZIONE 4: SCHEDA DA RICOPIARE SUL QUADERNO -->
+    <div class="notebook-sheet" id="scheda-quaderno">
+        <div class="notebook-header">
+            <div>
+                <h2>📓 Scheda da ricopiare sul quaderno</h2>
+                <small>Ricopia gli esercizi con ordine e completa le risposte!</small>
+            </div>
+            <div class="action-buttons">
+                <button class="btn-action" onclick="copySheetText()">📋 Copia il testo</button>
+                <button class="btn-action print-btn" onclick="window.print()">🖨️ Stampa solo la scheda</button>
+            </div>
+        </div>
+
+        <!-- ESERCIZIO 1 -->
+        <div class="exercise-block">
+            <h3>Esercizio 1: Chi lo studia? Metti ogni reperto nella colonna giusta.</h3>
+            <div class="word-bank">
+                Parole da sistemare: &nbsp; 🦴 Osso di dinosauro &nbsp;•&nbsp; 🏺 Vaso antico &nbsp;•&nbsp; 🪙 Moneta d'oro &nbsp;•&nbsp; 🐚 Conchiglia fossile &nbsp;•&nbsp; 🗡️ Punta di lancia &nbsp;•&nbsp; 🌿 Foglia fossile
+            </div>
+            <table class="copy-table">
+                <thead>
+                    <tr>
+                        <th>🏺 ARCHEOLOGO (tracce dell'uomo)</th>
+                        <th>🦴 PALEONTOLOGO (fossili di piante e animali)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1. ___________________________</td>
+                        <td>1. ___________________________</td>
+                    </tr>
+                    <tr>
+                        <td>2. ___________________________</td>
+                        <td>2. ___________________________</td>
+                    </tr>
+                    <tr>
+                        <td>3. ___________________________</td>
+                        <td>3. ___________________________</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ESERCIZIO 2 -->
+        <div class="exercise-block">
+            <h3>Esercizio 2: Numera le 5 Ere Geologiche dalla più antica (1) alla più recente (5).</h3>
+            <ul class="vf-list">
+                <li><span>Era Secondaria (dominano i dinosauri)</span> <span class="vf-boxes">[ ___ ]</span></li>
+                <li><span>Era Quaternaria (compare l'uomo)</span> <span class="vf-boxes">[ ___ ]</span></li>
+                <li><span>Era Arcaica (nascono i primi batteri nell'acqua)</span> <span class="vf-boxes">[ ___ ]</span></li>
+                <li><span>Era Terziaria (si diffondono i mammiferi)</span> <span class="vf-boxes">[ ___ ]</span></li>
+                <li><span>Era Primaria (compaiono pesci, anfibi e prime piante)</span> <span class="vf-boxes">[ ___ ]</span></li>
+            </ul>
+        </div>
+
+        <!-- ESERCIZIO 3 -->
+        <div class="exercise-block">
+            <h3>Esercizio 3: Vero (V) o Falso (F)?</h3>
+            <ul class="vf-list">
+                <li><span>1. Il paleontologo studia le monete e i gioielli antichi.</span> <span class="vf-boxes">[ V ] &nbsp; [ F ]</span></li>
+                <li><span>2. L'archeologo usa pennelli e cazzuola per scavare con delicatezza.</span> <span class="vf-boxes">[ V ] &nbsp; [ F ]</span></li>
+                <li><span>3. Nell'Era Arcaica la Terra era piena di dinosauri.</span> <span class="vf-boxes">[ V ] &nbsp; [ F ]</span></li>
+                <li><span>4. Noi oggi viviamo nell'Era Quaternaria.</span> <span class="vf-boxes">[ V ] &nbsp; [ F ]</span></li>
+            </ul>
+        </div>
+
+        <!-- ESERCIZIO 4 -->
+        <div class="exercise-block" style="margin-bottom: 0;">
+            <h3>Esercizio 4: Rispondi con una frase completa sul tuo quaderno.</h3>
+            <p><strong>1. Che cos'è un fossile?</strong></p>
+            <div class="lines-area">
+                <div class="write-line"></div>
+                <div class="write-line"></div>
+            </div>
+            <p style="margin-top: 12px;"><strong>2. Qual è la differenza tra archeologo e paleontologo?</strong></p>
+            <div class="lines-area">
+                <div class="write-line"></div>
+                <div class="write-line"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast">Testo della scheda copiato! Ora puoi incollarlo dove vuoi.</div>
+
+<script>
+    let score = 0;
+    let answeredCount = 0;
+    const totalQuestions = 5;
+
+    function checkAnswer(btn, isCorrect) {
+        const questionBox = btn.closest('.quiz-question');
+        if (questionBox.dataset.answered === 'true') return;
+
+        questionBox.dataset.answered = 'true';
+        answeredCount++;
+
+        if (isCorrect) {
+            btn.classList.add('correct');
+            btn.innerHTML += ' ✅';
+            score++;
+        } else {
+            btn.classList.add('wrong');
+            btn.innerHTML += ' ❌';
+            const buttons = questionBox.querySelectorAll('.quiz-btn');
+            buttons.forEach(b => {
+                if (b.getAttribute('onclick').includes('true')) {
+                    b.classList.add('correct');
+                    b.innerHTML += ' ✅';
+                }
+            });
+        }
+
+        if (answeredCount === totalQuestions) {
+            const scoreEl = document.getElementById('quiz-score');
+            let msg = '';
+            if (score === 5) msg = '🌟 Fantastico! 5 su 5! Sei un vero esperto della storia della Terra!';
+            else if (score >= 3) msg = '👏 Bravissimo! Hai fatto ' + score + ' su 5! Rileggi i punti dove hai avuto dubbi.';
+            else msg = '💪 Hai fatto ' + score + ' su 5. Rileggi la scheda sopra e riprova!';
+            scoreEl.textContent = msg;
+        }
+    }
+
+    function copySheetText() {
+        const textToCopy = `SCHEDA DI STORIA - RIPASSO CLASSE 3ª
+
+ESERCIZIO 1: Chi lo studia? Dividi le parole in due colonne: ARCHEOLOGO e PALEONTOLOGO.
+Parole: Osso di dinosauro, Vaso antico, Moneta d'oro, Conchiglia fossile, Punta di lancia, Foglia fossile.
+
+ESERCIZIO 2: Numera le 5 Ere Geologiche dalla più antica (1) alla più recente (5).
+[ ] Era Secondaria (dominano i dinosauri)
+[ ] Era Quaternaria (compare l'uomo)
+[ ] Era Arcaica (nascono i primi batteri nell'acqua)
+[ ] Era Terziaria (si diffondono i mammiferi)
+[ ] Era Primaria (compaiono pesci, anfibi e prime piante)
+
+ESERCIZIO 3: Vero (V) o Falso (F)?
+1. Il paleontologo studia le monete e i gioielli antichi. [V] [F]
+2. L'archeologo usa pennelli e cazzuola per scavare con delicatezza. [V] [F]
+3. Nell'Era Arcaica la Terra era piena di dinosauri. [V] [F]
+4. Noi oggi viviamo nell'Era Quaternaria. [V] [F]
+
+ESERCIZIO 4: Rispondi con una frase completa.
+1. Che cos'è un fossile?
+2. Qual è la differenza tra archeologo e paleontologo?`;
+
+        navigator.clipboard.writeText(textToCopy).then(() => {
+            const toast = document.getElementById('toast');
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        });
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L'Isola della Grammatica — 3ª Elementare</title>
+  <style>
+    :root {
+      --bg: #ecfeff;
+      --surface: #ffffff;
+      --surface-alt: #cffafe;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --sand: #fef3c7;
+      --sand-border: #f59e0b;
+      /* Colori delle 4 parti del discorso */
+      --art-bg: #dbeafe;
+      --art-fg: #1d4ed8;
+      --art-bd: #60a5fa;
+      --nom-bg: #dcfce7;
+      --nom-fg: #15803d;
+      --nom-bd: #4ade80;
+      --agg-bg: #fef3c7;
+      --agg-fg: #b45309;
+      --agg-bd: #fbbf24;
+      --ver-bg: #fee2e2;
+      --ver-fg: #b91c1c;
+      --ver-bd: #f87171;
+      --radius: 18px;
+      --shadow: 0 5px 15px rgba(2, 132, 199, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Verdana", "Comic Sans MS", "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #e0f2fe 0%, #fef9c3 100%);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 18px;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+      color: #ffffff;
+      padding: 28px 20px;
+      border-bottom: 5px solid #0f766e;
+      text-align: center;
+    }
+
+    .header-inner {
+      max-width: 940px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 1.05rem;
+      opacity: 0.95;
+    }
+
+    .container {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 24px 18px;
+    }
+
+    /* Navigazione */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .nav-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 3px solid #7dd3fc;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .nav-btn:hover {
+      background: #e0f2fe;
+      transform: translateY(-2px);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary-dark);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Card base */
+    .card {
+      background: var(--surface);
+      border: 2.5px solid #bae6fd;
+      border-radius: var(--radius);
+      padding: 26px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 1.4rem;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Griglia 4 Villaggi dell'Isola */
+    .villages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    .village-card {
+      border-radius: 16px;
+      padding: 20px;
+      border: 3px solid;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .v-art { background: var(--art-bg); border-color: var(--art-bd); }
+    .v-nom { background: var(--nom-bg); border-color: var(--nom-bd); }
+    .v-agg { background: var(--agg-bg); border-color: var(--agg-bd); }
+    .v-ver { background: var(--ver-bg); border-color: var(--ver-bd); }
+
+    .village-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .village-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .v-art .village-title { color: var(--art-fg); }
+    .v-nom .village-title { color: var(--nom-fg); }
+    .v-agg .village-title { color: var(--agg-fg); }
+    .v-ver .village-title { color: var(--ver-fg); }
+
+    .village-question {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .village-examples {
+      background: #ffffff;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.93rem;
+      border: 1px dashed #94a3b8;
+    }
+
+    /* Badge colori */
+    .tag {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .tag-art { background: var(--art-bg); color: var(--art-fg); border: 1.5px solid var(--art-bd); }
+    .tag-nom { background: var(--nom-bg); color: var(--nom-fg); border: 1.5px solid var(--nom-bd); }
+    .tag-agg { background: var(--agg-bg); color: var(--agg-fg); border: 1.5px solid var(--agg-bd); }
+    .tag-ver { background: var(--ver-bg); color: var(--ver-fg); border: 1.5px solid var(--ver-bd); }
+
+    /* Laboratorio frase a colori (Sezione 2) */
+    .sentence-box {
+      background: #f8fafc;
+      border: 2.5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .word-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .word-chip {
+      background: #ffffff;
+      border: 2.5px solid #94a3b8;
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s;
+      text-align: center;
+    }
+
+    .word-chip:hover {
+      transform: translateY(-2px);
+    }
+
+    .word-role {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      margin-top: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Esercizi con immagini */
+    .ex-card {
+      background: var(--surface);
+      border: 2.5px solid #bae6fd;
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .ex-img {
+      flex: 0 0 132px;
+      background: #f0f9ff;
+      border: 2px solid #bae6fd;
+      border-radius: 16px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .ex-body {
+      flex: 1 1 280px;
+    }
+
+    .target-word {
+      display: inline-block;
+      background: #fef08a;
+      border: 2px solid #eab308;
+      color: #854d0e;
+      padding: 2px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+    }
+
+    .btn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .cat-btn {
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 2.5px solid;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: transform 0.12s, opacity 0.12s;
+    }
+
+    .cat-btn:hover { transform: scale(1.03); }
+    .cat-btn.b-art { background: var(--art-bg); border-color: var(--art-bd); color: var(--art-fg); }
+    .cat-btn.b-nom { background: var(--nom-bg); border-color: var(--nom-bd); color: var(--nom-fg); }
+    .cat-btn.b-agg { background: var(--agg-bg); border-color: var(--agg-bd); color: var(--agg-fg); }
+    .cat-btn.b-ver { background: var(--ver-bg); border-color: var(--ver-bd); color: var(--ver-fg); }
+
+    .cat-btn.selected-opt {
+      outline: 4px solid #0f172a;
+      transform: scale(1.03);
+    }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .feedback.ok { background: #dcfce7; color: #166534; border: 1.5px solid #4ade80; }
+    .feedback.err { background: #fee2e2; color: #991b1b; border: 1.5px solid #f87171; }
+
+    .action-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .action-btn:hover { background: var(--primary-dark); }
+
+    .score-box {
+      background: #ffffff;
+      border: 3px solid #0d9488;
+      border-radius: var(--radius);
+      padding: 22px;
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-top: 22px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="eyebrow">Riflessione Linguistica • 3ª Scuola Primaria</div>
+    <h1>L'Isola della Grammatica</h1>
+    <p>Esplora i quattro villaggi delle parole: Articoli, Nomi, Aggettivi e Verbi!</p>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="nav-bar">
+    <button class="nav-btn active" onclick="openSection('mappa', this)">1. La Mappa dell'Isola</button>
+    <button class="nav-btn" onclick="openSection('esplora', this)">2. Tocca le Parole</button>
+    <button class="nav-btn" onclick="openSection('allenamento', this)">3. Allenamento con Disegni</button>
+    <button class="nav-btn" onclick="openSection('verifica', this)">4. Verifica del Tesoro</button>
+  </nav>
+
+  <!-- ==================== 1. LA MAPPA DELL'ISOLA (STUDIO) ==================== -->
+  <section id="sec-mappa">
+    <div class="card">
+      <h2 class="card-title">Benvenuto sull'Isola della Grammatica!</h2>
+      <p>
+        Ogni frase che diciamo o scriviamo è formata da tante parole diverse. Fare l'<strong>analisi grammaticale (morfologica)</strong> significa scoprire a quale <strong>villaggio</strong> appartiene ogni parola!
+      </p>
+
+      <div class="villages-grid">
+        <!-- VILLAGGIO 1: ARTICOLI -->
+        <div class="village-card v-art">
+          <div class="village-header">
+            <svg width="56" height="56" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="42" fill="#3b82f6"/>
+              <path d="M 32 54 L 54 32 L 68 46 L 46 68 Z" fill="#fef08a"/>
+              <circle cx="36" cy="64" r="7" fill="#ffffff"/>
+            </svg>
+            <div class="village-title">1. GLI ARTICOLI</div>
+          </div>
+          <p>Sono le paroline corte che <strong>accompagnano sempre il nome</strong> e ci dicono se è maschile, femminile, singolare o plurale.</p>
+          <div class="village-question">Trucco: stanno sempre DAVANTI a un nome!</div>
+          <div class="village-examples">
+            <strong>Determinativi:</strong> il, lo, la, i, gli, le, l'<br>
+            <strong>Indeterminativi:</strong> un, uno, una, un'
+          </div>
+        </div>
+
+        <!-- VILLAGGIO 2: NOMI -->
+        <div class="village-card v-nom">
+          <div class="village-header">
+            <svg width="56" height="56" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="42" fill="#22c55e"/>
+              <rect x="28" y="34" width="44" height="34" rx="6" fill="#fef08a"/>
+              <polygon points="50,20 24,38 76,38" fill="#dc2626"/>
+            </svg>
+            <div class="village-title">2. I NOMI</div>
+          </div>
+          <p>Servono a chiamare tutte le <strong>persone</strong>, gli <strong>animali</strong> e le <strong>cose</strong> che esistono intorno a noi.</p>
+          <div class="village-question">Domanda: Chi è? Che cos'è?</div>
+          <div class="village-examples">
+            <strong>Persona:</strong> maestra, Luca, nonno<br>
+            <strong>Animale:</strong> cane, farfalla, leone<br>
+            <strong>Cosa:</strong> zaino, nuvola, libro
+          </div>
+        </div>
+
+        <!-- VILLAGGIO 3: AGGETTIVI QUALIFICATIVI -->
+        <div class="village-card v-agg">
+          <div class="village-header">
+            <svg width="56" height="56" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="42" fill="#f59e0b"/>
+              <polygon points="50,18 59,39 82,41 64,56 70,78 50,66 30,78 36,56 18,41 41,39" fill="#ffffff"/>
+            </svg>
+            <div class="village-title">3. GLI AGGETTIVI</div>
+          </div>
+          <p>Sono le parole che ci spiegano le <strong>qualità</strong> di un nome: il colore, la forma, il carattere o la grandezza.</p>
+          <div class="village-question">Domanda: Com'è? Come sono?</div>
+          <div class="village-examples">
+            Un fiore <strong>profumato</strong>, una casa <strong>grande</strong>, un gatto <strong>morbido</strong>, due scarpe <strong>nuove</strong>.
+          </div>
+        </div>
+
+        <!-- VILLAGGIO 4: VERBI -->
+        <div class="village-card v-ver">
+          <div class="village-header">
+            <svg width="56" height="56" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="42" fill="#ef4444"/>
+              <polygon points="40,28 74,50 40,72" fill="#ffffff"/>
+            </svg>
+            <div class="village-title">4. I VERBI</div>
+          </div>
+          <p>Sono il motore della frase! Indicano le <strong>azioni</strong> che si compiono nel passato, nel presente o nel futuro.</p>
+          <div class="village-question">Domanda: Cosa fa? Cosa fanno?</div>
+          <div class="village-examples">
+            Il bambino <strong>corre</strong>, la mamma <strong>legge</strong>, gli uccelli <strong>volano</strong>, noi <strong>giocheremo</strong>.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ESEMPIO GUIDATO -->
+    <div class="card">
+      <h2 class="card-title">Guardiamo una frase al microscopio!</h2>
+      <p style="margin-bottom: 14px;">Osserva come ogni parola della frase ha il colore del suo villaggio:</p>
+      <div style="background: #f8fafc; padding: 18px; border-radius: 14px; border: 2px solid #cbd5e1; font-size: 1.15rem; line-height: 2.2;">
+        <span class="tag tag-art">Il</span>
+        <span class="tag tag-nom">gatto</span>
+        <span class="tag tag-agg">rosso</span>
+        <span class="tag tag-ver">dorme</span>
+        sulla
+        <span class="tag tag-nom">poltrona</span>
+        <span class="tag tag-agg">morbida</span>.
+      </div>
+      <ul style="margin-top: 14px; padding-left: 22px; font-size: 0.98rem;">
+        <li><span class="tag tag-art">Il</span> = <strong>Articolo</strong> (sta davanti al nome <em>gatto</em>)</li>
+        <li><span class="tag tag-nom">gatto / poltrona</span> = <strong>Nomi</strong> (un animale e una cosa)</li>
+        <li><span class="tag tag-agg">rosso / morbida</span> = <strong>Aggettivi</strong> (ci dicono <em>com'è</em> il gatto e <em>com'è</em> la poltrona)</li>
+        <li><span class="tag tag-ver">dorme</span> = <strong>Verbo</strong> (ci dice <em>cosa fa</em> il gatto)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================== 2. TOCCA LE PAROLE (LABORATORIO INTERATTIVO) ==================== -->
+  <section id="sec-esplora" class="hidden">
+    <div class="card">
+      <h2 class="card-title">Tocca ogni parola per scoprire cos'è!</h2>
+      <p style="margin-bottom: 16px;">Fai clic sulle parole delle frasi qui sotto: si coloreranno con il colore del loro villaggio e ti mostreranno la loro carta d'identità!</p>
+      <div id="interactive-sentences"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. ALLENAMENTO CON DISEGNI ==================== -->
+  <section id="sec-allenamento" class="hidden">
+    <div class="card">
+      <h2 class="card-title">Allenamento con i Disegni</h2>
+      <p>Guarda l'immagine, leggi la frase e tocca il pulsante giusto per la <strong>parola evidenziata in giallo</strong>!</p>
+    </div>
+    <div id="training-list"></div>
+  </section>
+
+  <!-- ==================== 4. VERIFICA DEL TESORO ==================== -->
+  <section id="sec-verifica" class="hidden">
+    <div class="card" style="background: #fefce8; border-color: #facc15;">
+      <h2 class="card-title" style="color: #854d0e;">La Verifica del Tesoro (8 Domande)</h2>
+      <p>Scegli la risposta giusta per tutte e 8 le immagini, poi premi il pulsante in fondo per scoprire quante monete d'oro hai conquistato!</p>
+    </div>
+
+    <div id="quiz-list"></div>
+
+    <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
+      <button class="action-btn" onclick="gradeTreasureQuiz()">Scopri il tuo punteggio!</button>
+      <button class="nav-btn" onclick="renderTreasureQuiz()">Riprova la verifica</button>
+    </div>
+
+    <div id="treasure-score" class="score-box hidden"></div>
+  </section>
+</div>
+
+<script>
+  // Cambio scheda
+  function openSection(id, btn) {
+    ['mappa', 'esplora', 'allenamento', 'verifica'].forEach(s => {
+      document.getElementById('sec-' + s).classList.add('hidden');
+    });
+    document.getElementById('sec-' + id).classList.remove('hidden');
+
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+  }
+
+  // Sezione 2: Frasi esplorabili
+  const sentencesData = [
+    [
+      { word: "La", type: "art", label: "Articolo", info: "Articolo determinativo femminile singolare" },
+      { word: "farfalla", type: "nom", label: "Nome", info: "Nome comune di animale, femminile singolare" },
+      { word: "colorata", type: "agg", label: "Aggettivo", info: "Aggettivo qualificativo (com'è la farfalla?)" },
+      { word: "vola", type: "ver", label: "Verbo", info: "Verbo volare (cosa fa la farfalla?)" }
+    ],
+    [
+      { word: "Un", type: "art", label: "Articolo", info: "Articolo indeterminativo maschile singolare" },
+      { word: "cucciolo", type: "nom", label: "Nome", info: "Nome comune di animale, maschile singolare" },
+      { word: "allegro", type: "agg", label: "Aggettivo", info: "Aggettivo qualificativo (com'è il cucciolo?)" },
+      { word: "salta", type: "ver", label: "Verbo", info: "Verbo saltare (cosa fa il cucciolo?)" }
+    ],
+    [
+      { word: "Le", type: "art", label: "Articolo", info: "Articolo determinativo femminile plurale" },
+      { word: "nuvole", type: "nom", label: "Nome", info: "Nome comune di cosa, femminile plurale" },
+      { word: "bianche", type: "agg", label: "Aggettivo", info: "Aggettivo qualificativo (come sono le nuvole?)" },
+      { word: "corrono", type: "ver", label: "Verbo", info: "Verbo correre (cosa fanno le nuvole?)" }
+    ]
+  ];
+
+  function renderInteractiveSentences() {
+    const box = document.getElementById('interactive-sentences');
+    box.innerHTML = sentencesData.map((sent, sIdx) => `
+      <div class="sentence-box">
+        <div style="font-size: 0.9rem; color: #475569; font-weight: 700;">Frase ${sIdx + 1}:</div>
+        <div class="word-row">
+          ${sent.map((w, wIdx) => `
+            <div class="word-chip" id="wchip-${sIdx}-${wIdx}" onclick="revealWord(${sIdx}, ${wIdx})">
+              ${w.word}
+              <span class="word-role" id="wrole-${sIdx}-${wIdx}">Tocca</span>
+            </div>
+          `).join('')}
+        </div>
+        <div id="winfo-${sIdx}" style="font-size: 0.95rem; color: #0369a1; font-weight: 700; min-height: 24px;"></div>
+      </div>
+    `).join('');
+  }
+
+  function revealWord(sIdx, wIdx) {
+    const item = sentencesData[sIdx][wIdx];
+    const chip = document.getElementById(`wchip-${sIdx}-${wIdx}`);
+    const role = document.getElementById(`wrole-${sIdx}-${wIdx}`);
+    const info = document.getElementById(`winfo-${sIdx}`);
+
+    const styles = {
+      art: { bg: "#dbeafe", bd: "#3b82f6", fg: "#1d4ed8" },
+      nom: { bg: "#dcfce7", bd: "#22c55e", fg: "#15803d" },
+      agg: { bg: "#fef3c7", bd: "#f59e0b", fg: "#b45309" },
+      ver: { bg: "#fee2e2", bd: "#ef4444", fg: "#b91c1c" }
+    };
+
+    const st = styles[item.type];
+    chip.style.background = st.bg;
+    chip.style.borderColor = st.bd;
+    chip.style.color = st.fg;
+    role.textContent = item.label;
+    info.textContent = `👉 "${item.word}": ${item.info}`;
+  }
+
+  // Sezione 3: Allenamento con disegni (6 schede)
+  const trainingItems = [
+    {
+      svg: `<svg width="96" height="96" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="24" fill="#facc15" stroke="#ca8a04" stroke-width="3"/>
+              <line x1="50" y1="12" x2="50" y2="20" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+              <line x1="50" y1="80" x2="50" y2="88" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+              <line x1="12" y1="50" x2="20" y2="50" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+              <line x1="80" y1="50" x2="88" y2="50" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+              <line x1="23" y1="23" x2="29" y2="29" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+              <line x1="71" y1="71" x2="77" y2="77" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+              <line x1="77" y1="23" x2="71" y2="29" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+              <line x1="29" y1="71" x2="23" y2="77" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+            </svg>`,
+      sentence: `Il <span class="target-word">sole</span> scalda la spiaggia.`,
+      correct: "nom",
+      explain: "'Sole' è un NOME comune di cosa!"
+    },
+    {
+      svg: `<svg width="96" height="96" viewBox="0 0 100 100">
+              <circle cx="50" cy="52" r="32" fill="#38bdf8" stroke="#0369a1" stroke-width="3"/>
+              <path d="M 32 30 Q 50 52 32 74" fill="none" stroke="#ffffff" stroke-width="3"/>
+              <path d="M 68 30 Q 50 52 68 74" fill="none" stroke="#ffffff" stroke-width="3"/>
+            </svg>`,
+      sentence: `Marco lancia la palla <span class="target-word">azzurra</span>.`,
+      correct: "agg",
+      explain: "'Azzurra' è un AGGETTIVO qualificativo: ci dice com'è la palla!"
+    },
+    {
+      svg: `<svg width="96" height="96" viewBox="0 0 100 100">
+              <rect x="26" y="22" width="48" height="58" rx="6" fill="#22c55e" stroke="#15803d" stroke-width="3"/>
+              <rect x="34" y="22" width="6" height="58" fill="#15803d"/>
+              <rect x="46" y="34" width="20" height="10" rx="3" fill="#ffffff"/>
+            </svg>`,
+      sentence: `Giulia <span class="target-word">legge</span> una storia divertente.`,
+      correct: "ver",
+      explain: "'Legge' è un VERBO: indica l'azione che compie Giulia!"
+    },
+    {
+      svg: `<svg width="96" height="96" viewBox="0 0 100 100">
+              <polygon points="50,26 18,68 82,68" fill="#16a34a" stroke="#14532d" stroke-width="3"/>
+              <rect x="44" y="68" width="12" height="18" fill="#78350f"/>
+            </svg>`,
+      sentence: `<span class="target-word">Un</span> pino altissimo cresce nel bosco.`,
+      correct: "art",
+      explain: "'Un' è un ARTICOLO indeterminativo che accompagna il nome pino!"
+    },
+    {
+      svg: `<svg width="96" height="96" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="14" fill="#fde047" stroke="#ca8a04" stroke-width="3"/>
+              <circle cx="50" cy="26" r="11" fill="#f472b6"/>
+              <circle cx="72" cy="42" r="11" fill="#f472b6"/>
+              <circle cx="64" cy="68" r="11" fill="#f472b6"/>
+              <circle cx="36" cy="68" r="11" fill="#f472b6"/>
+              <circle cx="28" cy="42" r="11" fill="#f472b6"/>
+            </svg>`,
+      sentence: `Nel prato sboccia un fiore <span class="target-word">profumato</span>.`,
+      correct: "agg",
+      explain: "'Profumato' è un AGGETTIVO qualificativo: descrive una qualità del fiore!"
+    },
+    {
+      svg: `<svg width="96" height="96" viewBox="0 0 100 100">
+              <ellipse cx="52" cy="54" rx="26" ry="18" fill="#fb923c" stroke="#c2410c" stroke-width="3"/>
+              <polygon points="76,54 92,40 92,68" fill="#ea580c"/>
+              <circle cx="38" cy="48" r="4" fill="#ffffff"/>
+              <circle cx="37" cy="48" r="2" fill="#0f172a"/>
+            </svg>`,
+      sentence: `I pesciolini <span class="target-word">nuotano</span> veloci nel lago.`,
+      correct: "ver",
+      explain: "'Nuotano' è un VERBO: indica cosa fanno i pesciolini!"
+    }
+  ];
+
+  function renderTraining() {
+    const container = document.getElementById('training-list');
+    container.innerHTML = trainingItems.map((item, idx) => `
+      <div class="ex-card">
+        <div class="ex-img">${item.svg}</div>
+        <div class="ex-body">
+          <div style="font-size: 1.18rem; font-weight: 700;">${item.sentence}</div>
+          <div class="btn-grid">
+            <button class="cat-btn b-art" onclick="checkTrain(${idx}, 'art')">Articolo</button>
+            <button class="cat-btn b-nom" onclick="checkTrain(${idx}, 'nom')">Nome</button>
+            <button class="cat-btn b-agg" onclick="checkTrain(${idx}, 'agg')">Aggettivo</button>
+            <button class="cat-btn b-ver" onclick="checkTrain(${idx}, 'ver')">Verbo</button>
+          </div>
+          <div class="feedback hidden" id="tr-fb-${idx}"></div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function checkTrain(idx, chosen) {
+    const item = trainingItems[idx];
+    const fb = document.getElementById(`tr-fb-${idx}`);
+    fb.classList.remove('hidden', 'ok', 'err');
+    if (chosen === item.correct) {
+      fb.classList.add('ok');
+      fb.textContent = "Ottimo lavoro! " + item.explain;
+    } else {
+      fb.classList.add('err');
+      fb.textContent = "Non proprio! Fatti la domanda giusta (Chi è? Com'è? Cosa fa? Sta davanti a un nome?).";
+    }
+  }
+
+  // Sezione 4: Verifica del Tesoro (8 domande)
+  const quizItems = [
+    {
+      svg: `<svg width="84" height="84" viewBox="0 0 100 100"><polygon points="22,64 78,64 66,82 34,82" fill="#0284c7"/><polygon points="50,20 50,60 76,60" fill="#facc15"/><polygon points="46,28 46,60 26,60" fill="#f87171"/></svg>`,
+      q: `1. <span class="target-word">La</span> barca a vela naviga sul mare.`,
+      correct: "art",
+      exp: "'La' è un articolo determinativo."
+    },
+    {
+      svg: `<svg width="84" height="84" viewBox="0 0 100 100"><rect x="24" y="34" width="52" height="32" rx="10" fill="#ef4444"/><circle cx="36" cy="68" r="9" fill="#1e293b"/><circle cx="64" cy="68" r="9" fill="#1e293b"/></svg>`,
+      q: `2. L'automobile <span class="target-word">veloce</span> sfreccia in pista.`,
+      correct: "agg",
+      exp: "'Veloce' è un aggettivo qualificativo (com'è l'automobile?)."
+    },
+    {
+      svg: `<svg width="84" height="84" viewBox="0 0 100 100"><circle cx="50" cy="54" r="28" fill="#ef4444"/><path d="M 50 26 Q 54 14 62 14" stroke="#78350f" stroke-width="4" fill="none"/></svg>`,
+      q: `3. La <span class="target-word">mela</span> matura è nel cestino.`,
+      correct: "nom",
+      exp: "'Mela' è un nome comune di cosa."
+    },
+    {
+      svg: `<svg width="84" height="84" viewBox="0 0 100 100"><ellipse cx="50" cy="56" rx="26" ry="22" fill="#a855f7"/><circle cx="40" cy="50" r="4" fill="#fff"/><circle cx="60" cy="50" r="4" fill="#fff"/></svg>`,
+      q: `4. Il mostriciattolo <span class="target-word">sorride</span> ai bambini.`,
+      correct: "ver",
+      exp: "'Sorride' è un verbo (indica l'azione)."
+    },
+    {
+      svg: `<svg width="84" height="84" viewBox="0 0 100 100"><polygon points="50,18 22,52 78,52" fill="#f97316"/><rect x="30" y="52" width="40" height="30" fill="#fef08a"/></svg>`,
+      q: `5. La nonna abita in una casa <span class="target-word">accogliente</span>.`,
+      correct: "agg",
+      exp: "'Accogliente' è un aggettivo qualificativo (com'è la casa?)."
+    },
+    {
+      svg: `<svg width="84" height="84" viewBox="0 0 100 100"><path d="M 30 66 Q 50 28 70 66" fill="none" stroke="#3b82f6" stroke-width="8" stroke-linecap="round"/><path d="M 38 66 Q 50 40 62 66" fill="none" stroke="#facc15" stroke-width="8" stroke-linecap="round"/></svg>`,
+      q: `6. Dopo la pioggia appare <span class="target-word">l'</span>arcobaleno.`,
+      correct: "art",
+      exp: "'L'' è un articolo determinativo con l'apostrofo."
+    },
+    {
+      svg: `<svg width="84" height="84" viewBox="0 0 100 100"><circle cx="50" cy="48" r="24" fill="#fde047"/><rect x="36" y="70" width="28" height="14" rx="4" fill="#38bdf8"/></svg>`,
+      q: `7. Lo <span class="target-word">scolaro</span> prepara lo zaino per domani.`,
+      correct: "nom",
+      exp: "'Scolaro' è un nome comune di persona."
+    },
+    {
+      svg: `<svg width="84" height="84" viewBox="0 0 100 100"><polygon points="36,54 64,54 50,84" fill="#f59e0b"/><circle cx="50" cy="42" r="16" fill="#f472b6"/></svg>`,
+      q: `8. Domani noi <span class="target-word">mangeremo</span> un gelato insieme.`,
+      correct: "ver",
+      exp: "'Mangeremo' è un verbo (azione al tempo futuro)."
+    }
+  ];
+
+  let treasureAnswers = {};
+
+  function renderTreasureQuiz() {
+    treasureAnswers = {};
+    const container = document.getElementById('quiz-list');
+    container.innerHTML = quizItems.map((item, idx) => `
+      <div class="ex-card">
+        <div class="ex-img">${item.svg}</div>
+        <div class="ex-body">
+          <div style="font-size: 1.14rem; font-weight: 700;">${item.q}</div>
+          <div class="btn-grid">
+            <button class="cat-btn b-art" id="qbtn-${idx}-art" onclick="pickTreasure(${idx}, 'art')">Articolo</button>
+            <button class="cat-btn b-nom" id="qbtn-${idx}-nom" onclick="pickTreasure(${idx}, 'nom')">Nome</button>
+            <button class="cat-btn b-agg" id="qbtn-${idx}-agg" onclick="pickTreasure(${idx}, 'agg')">Aggettivo</button>
+            <button class="cat-btn b-ver" id="qbtn-${idx}-ver" onclick="pickTreasure(${idx}, 'ver')">Verbo</button>
+          </div>
+          <div class="feedback hidden" id="qfb-${idx}"></div>
+        </div>
+      </div>
+    `).join('');
+    document.getElementById('treasure-score').classList.add('hidden');
+  }
+
+  function pickTreasure(idx, choice) {
+    treasureAnswers[idx] = choice;
+    ['art', 'nom', 'agg', 'ver'].forEach(c => {
+      document.getElementById(`qbtn-${idx}-${c}`).classList.remove('selected-opt');
+    });
+    document.getElementById(`qbtn-${idx}-${choice}`).classList.add('selected-opt');
+  }
+
+  function gradeTreasureQuiz() {
+    let points = 0;
+    const names = { art: "Articolo", nom: "Nome", agg: "Aggettivo", ver: "Verbo" };
+
+    quizItems.forEach((item, idx) => {
+      const chosen = treasureAnswers[idx];
+      const fb = document.getElementById(`qfb-${idx}`);
+      fb.classList.remove('hidden', 'ok', 'err');
+
+      if (chosen === item.correct) {
+        points++;
+        fb.classList.add('ok');
+        fb.textContent = "Esatto! " + item.exp;
+      } else {
+        fb.classList.add('err');
+        fb.textContent = `La risposta corretta è "${names[item.correct]}". ${item.exp}`;
+      }
+    });
+
+    const box = document.getElementById('treasure-score');
+    box.classList.remove('hidden');
+    const coins = "🪙".repeat(points);
+    box.innerHTML = `Hai conquistato ${points} monete d'oro su ${quizItems.length}!<br><div style="font-size: 1.7rem; margin-top: 8px;">${coins || "Riprova l'esplorazione dell'isola!"}</div>`;
+  }
+
+  // Avvio
+  renderInteractiveSentences();
+  renderTraining();
+  renderTreasureQuiz();
+</script>
+</body>
+</html>
