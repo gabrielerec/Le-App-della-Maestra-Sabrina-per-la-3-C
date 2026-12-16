@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geografia in Gioco! - Esercizi e Sfide</title>
+<style>
+  :root {
+    --primary: #2b6cb0;
+    --primary-light: #ebf8ff;
+    --secondary: #38a169;
+    --secondary-light: #f0fff4;
+    --accent: #dd6b20;
+    --accent-light: #fffaf0;
+    --purple: #6b46c1;
+    --purple-light: #faf5ff;
+    --bg: #f7fafc;
+    --card: #ffffff;
+    --text: #2d3748;
+    --muted: #718096;
+    --border: #e2e8f0;
+    --success: #38a169;
+    --error: #e53e3e;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding-bottom: 50px;
+  }
+
+  header {
+    background: linear-gradient(135deg, #2b6cb0 0%, #3182ce 50%, #38a169 100%);
+    color: white;
+    padding: 24px 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  .score-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(255,255,255,0.2);
+    padding: 6px 18px;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 1.05rem;
+    backdrop-filter: blur(4px);
+  }
+
+  nav.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 0 15px;
+  }
+
+  .tab-btn {
+    background: white;
+    border: 2px solid var(--border);
+    color: var(--text);
+    padding: 10px 16px;
+    border-radius: 25px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tab-btn:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+  }
+
+  .tab-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+    box-shadow: 0 4px 10px rgba(43, 108, 176, 0.3);
+  }
+
+  .tab-btn.completed {
+    border-color: var(--secondary);
+  }
+
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 15px;
+  }
+
+  .game-section {
+    display: none;
+    background: var(--card);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+    animation: fadeIn 0.35s ease;
+  }
+
+  .game-section.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 14px;
+    margin-bottom: 22px;
+  }
+
+  .section-header h2 {
+    color: var(--primary);
+    font-size: 1.5rem;
+    margin-bottom: 4px;
+  }
+
+  .section-header p {
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+
+  .btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn:hover {
+    background: #2c5282;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-green {
+    background: var(--secondary);
+  }
+
+  .btn-green:hover {
+    background: #2f855a;
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+  }
+
+  .btn-outline:hover {
+    background: var(--primary-light);
+  }
+
+  .feedback {
+    margin-top: 15px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    display: none;
+  }
+
+  .feedback.success {
+    display: block;
+    background: var(--secondary-light);
+    color: #22543d;
+    border: 1px solid #9ae6b4;
+  }
+
+  .feedback.error {
+    display: block;
+    background: #fff5f5;
+    color: #742a2a;
+    border: 1px solid #feb2b2;
+  }
+
+  /* GAME 1: FASI DEL GEOGRAFO */
+  .phase-pool {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: var(--primary-light);
+    border-radius: 12px;
+  }
+
+  .phase-chip {
+    background: white;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  }
+
+  .phase-chip:hover:not(.used) {
+    background: var(--primary);
+    color: white;
+  }
+
+  .phase-chip.used {
+    opacity: 0.4;
+    cursor: default;
+    text-decoration: line-through;
+  }
+
+  .phase-slots {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .phase-slot {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    background: #f8fafc;
+    border: 2px dashed #cbd5e0;
+    border-radius: 12px;
+    min-height: 56px;
+  }
+
+  .phase-num {
+    background: var(--primary);
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+
+  .tf-box {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 2px dashed var(--border);
+  }
+
+  .tf-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+    background: #f8fafc;
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+
+  .tf-btns {
+    display: flex;
+    gap: 8px;
+  }
+
+  .tf-btn {
+    padding: 6px 14px;
+    border-radius: 8px;
+    border: 2px solid var(--border);
+    background: white;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .tf-btn.correct {
+    background: var(--secondary);
+    color: white;
+    border-color: var(--secondary);
+  }
+
+  .tf-btn.wrong {
+    background: var(--error);
+    color: white;
+    border-color: var(--error);
+  }
+
+  /* GAME 2: NATURALE O ANTROPICO */
+  .sort-current-card {
+    text-align: center;
+    padding: 25px;
+    background: linear-gradient(to bottom, #ffffff, #edf2f7);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 20px;
+  }
+
+  .sort-emoji {
+    font-size: 3.5rem;
+    margin-bottom: 8px;
+  }
+
+  .sort-word {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .sort-buckets {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .bucket {
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 3px solid transparent;
+  }
+
+  .bucket:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+  }
+
+  .bucket-nat {
+    background: var(--secondary-light);
+    border-color: var(--secondary);
+    color: #22543d;
+  }
+
+  .bucket-ant {
+    background: var(--accent-light);
+    border-color: var(--accent);
+    color: #7b341e;
+  }
+
+  .bucket-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    margin-top: 12px;
+  }
+
+  .mini-tag {
+    background: white;
+    padding: 4px 10px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+
+  /* GAME 3: ESPLORATORI DEL MONDO */
+  .explorer-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+
+  .explorer-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .badge-mongolia { background: #feebc8; color: #7b341e; }
+  .badge-scandinavia { background: #bee3f8; color: #2a4365; }
+  .badge-himalaya { background: #e9d8fd; color: #44337a; }
+
+  .opt-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .opt-btn {
+    background: white;
+    border: 2px solid var(--border);
+    padding: 12px 15px;
+    border-radius: 10px;
+    text-align: left;
+    font-size: 0.96rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+
+  .opt-btn.right {
+    background: var(--secondary);
+    color: white;
+    border-color: var(--secondary);
+  }
+
+  .opt-btn.wrong {
+    background: var(--error);
+    color: white;
+    border-color: var(--error);
+  }
+
+  /* GAME 4: ORIENTAMENTO E BUSSOLA */
+  .compass-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #1a202c;
+    color: white;
+    padding: 24px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+  }
+
+  .compass-dial {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 6px solid #ecc94b;
+    background: radial-gradient(circle, #2d3748 0%, #1a202c 100%);
+    position: relative;
+    margin: 16px 0;
+    box-shadow: 0 0 20px rgba(236, 201, 75, 0.3);
+  }
+
+  .dir-label {
+    position: absolute;
+    font-weight: 900;
+    font-size: 1.1rem;
+  }
+  .dir-n { top: 8px; left: 50%; transform: translateX(-50%); color: #fc8181; }
+  .dir-s { bottom: 8px; left: 50%; transform: translateX(-50%); }
+  .dir-e { right: 12px; top: 50%; transform: translateY(-50%); }
+  .dir-o { left: 12px; top: 50%; transform: translateY(-50%); }
+
+  .needle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 120px;
+    margin-left: -4px;
+    margin-top: -60px;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .needle-north {
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 60px solid #e53e3e;
+    margin-left: -4px;
+  }
+
+  .needle-south {
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 60px solid #edf2f7;
+    margin-left: -4px;
+  }
+
+  .time-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  /* GAME 5: QUADERNO BUCATO */
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px;
+    background: var(--purple-light);
+    border: 2px solid #d6bcfa;
+    border-radius: 12px;
+    margin-bottom: 20px;
+  }
+
+  .bank-word {
+    background: white;
+    border: 2px solid var(--purple);
+    color: var(--purple);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .bank-word.selected {
+    background: var(--purple);
+    color: white;
+    transform: scale(1.06);
+  }
+
+  .bank-word.used {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  .cloze-sentence {
+    font-size: 1.08rem;
+    padding: 12px 16px;
+    background: #f8fafc;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    border-left: 4px solid var(--purple);
+  }
+
+  .blank-slot {
+    display: inline-block;
+    min-width: 110px;
+    padding: 2px 10px;
+    border-bottom: 2px dashed var(--purple);
+    background: white;
+    color: var(--purple);
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+
+  .blank-slot.filled {
+    border-bottom-style: solid;
+    background: var(--purple-light);
+  }
+
+  /* GAME 6: DIPLOMA */
+  .diploma-box {
+    border: 8px double #d69e2e;
+    background: linear-gradient(135deg, #fffff0 0%, #fefcbf 100%);
+    padding: 32px 24px;
+    border-radius: 16px;
+    text-align: center;
+    margin-top: 24px;
+    position: relative;
+  }
+
+  .diploma-box h3 {
+    font-family: Georgia, serif;
+    font-size: 1.8rem;
+    color: #744210;
+    margin-bottom: 10px;
+  }
+
+  .name-input {
+    padding: 10px 16px;
+    font-size: 1.1rem;
+    border: 2px solid #d69e2e;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    margin: 12px 0;
+    width: 80%;
+    max-width: 340px;
+  }
+
+  @media (max-width: 600px) {
+    .sort-buckets, .time-grid {
+      grid-template-columns: 1fr;
+    }
+    header h1 {
+      font-size: 1.4rem;
+    }
+  }
+
+  @media print {
+    header, nav.tabs, .no-print {
+      display: none !important;
+    }
+    .game-section {
+      display: none !important;
+    }
+    #sec-6 {
+      display: block !important;
+      box-shadow: none;
+      border: none;
+    }
+    .diploma-box {
+      border: 8px double #b7791f;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌍 Geografia in Gioco!</h1>
+  <div class="score-bar">
+    <span>⭐ Stelle raccolte: <strong id="star-count">0</strong> / 25</span>
+    <span id="rank-badge">Apprendista Esploratore</span>
+  </div>
+</header>
+
+<nav class="tabs" id="nav-tabs">
+  <button class="tab-btn active" onclick="openTab(1)">1. Il Geografo</button>
+  <button class="tab-btn" onclick="openTab(2)">2. Naturale o Antropico?</button>
+  <button class="tab-btn" onclick="openTab(3)">3. Esploratori</button>
+  <button class="tab-btn" onclick="openTab(4)">4. Orientarsi</button>
+  <button class="tab-btn" onclick="openTab(5)">5. Quaderno Bucato</button>
+  <button class="tab-btn" onclick="openTab(6)">6. Super Quiz & Diploma</button>
+</nav>
+
+<main>
+  <!-- SEZIONE 1: IL GEOGRAFO -->
+  <section id="sec-1" class="game-section active">
+    <div class="section-header">
+      <h2>🧭 Gioco 1: Il Lavoro del Geografo</h2>
+      <p>Clicca sulle 4 azioni nell'ordine giusto in cui lavora il geografo (dalla 1ª alla 4ª fase).</p>
+    </div>
+
+    <div class="phase-pool" id="phase-pool"></div>
+
+    <div class="phase-slots">
+      <div class="phase-slot"><div class="phase-num">1</div><span id="slot-0" style="color:var(--muted)">Clicca la prima fase...</span></div>
+      <div class="phase-slot"><div class="phase-num">2</div><span id="slot-1" style="color:var(--muted)">Clicca la seconda fase...</span></div>
+      <div class="phase-slot"><div class="phase-num">3</div><span id="slot-2" style="color:var(--muted)">Clicca la terza fase...</span></div>
+      <div class="phase-slot"><div class="phase-num">4</div><span id="slot-3" style="color:var(--muted)">Clicca la quarta fase...</span></div>
+    </div>
+
+    <button class="btn btn-outline" onclick="resetPhases()">🔄 Ricomincia l'ordine</button>
+    <div id="fb-phases" class="feedback"></div>
+
+    <div class="tf-box">
+      <h3 style="margin-bottom:12px; color:var(--primary)">Sfida Vero o Falso:</h3>
+      <div id="tf-container"></div>
+    </div>
+  </section>
+
+  <!-- SEZIONE 2: NATURALE O ANTROPICO -->
+  <section id="sec-2" class="game-section">
+    <div class="section-header">
+      <h2>🌲🏠 Gioco 2: Naturale o Antropico?</h2>
+      <p>Guarda l'elemento del paesaggio e clicca sul cestino giusto!</p>
+    </div>
+
+    <div id="sort-area">
+      <div class="sort-current-card">
+        <div class="sort-emoji" id="sort-emoji">🌲</div>
+        <div class="sort-word" id="sort-word">Una foresta</div>
+        <div style="font-size:0.85rem; color:var(--muted); margin-top:6px;">Elemento <span id="sort-progress">1</span> di 12</div>
+      </div>
+
+      <div class="sort-buckets">
+        <div class="bucket bucket-nat" onclick="checkSort('naturale')">
+          <h3>🌿 AMBIENTE NATURALE</h3>
+          <p style="font-size:0.9rem">Creato solo dalla natura, senza modifiche dell'uomo</p>
+          <div class="bucket-items" id="list-naturale"></div>
+        </div>
+        <div class="bucket bucket-ant" onclick="checkSort('antropico')">
+          <h3>🏗️ AMBIENTE ANTROPICO</h3>
+          <p style="font-size:0.9rem">Costruito o modificato dall'uomo per le sue esigenze</p>
+          <div class="bucket-items" id="list-antropico"></div>
+        </div>
+      </div>
+    </div>
+    <div id="fb-sort" class="feedback"></div>
+  </section>
+
+  <!-- SEZIONE 3: ESPLORATORI DEL MONDO -->
+  <section id="sec-3" class="game-section">
+    <div class="section-header">
+      <h2>🗺️ Gioco 3: Esploratori del Mondo</h2>
+      <p>Viaggia tra la Steppa della Mongolia, la Penisola Scandinava e l'Himalaya rispondendo alle 7 missioni!</p>
+    </div>
+    <div id="explorer-container"></div>
+  </section>
+
+  <!-- SEZIONE 4: ORIENTAMENTO E BUSSOLA -->
+  <section id="sec-4" class="game-section">
+    <div class="section-header">
+      <h2>🧭 Gioco 4: Come Orientarsi nel Passato e nel Presente</h2>
+      <p>Prima prova la bussola interattiva, poi dividi gli strumenti tra Passato e Presente!</p>
+    </div>
+
+    <div class="compass-container">
+      <div style="font-weight:bold; font-size:1.1rem;">✨ Missione Bussola & Stella Polare</div>
+      <p style="font-size:0.9rem; color:#cbd5e0; text-align:center;">Ruota l'ago finché la punta rossa non indica il <strong>NORD (N)</strong>, proprio come fa la Stella Polare di notte!</p>
+      <div class="compass-dial">
+        <span class="dir-label dir-n">N</span>
+        <span class="dir-label dir-s">S</span>
+        <span class="dir-label dir-e">E</span>
+        <span class="dir-label dir-o">O</span>
+        <div class="needle" id="compass-needle" style="transform: rotate(135deg);">
+          <div class="needle-north"></div>
+          <div class="needle-south"></div>
+        </div>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <button class="btn" onclick="rotateNeedle(-45)">↺ Ruota a Sinistra</button>
+        <button class="btn btn-green" onclick="checkCompass()">✅ Verifica Nord</button>
+        <button class="btn" onclick="rotateNeedle(45)">↻ Ruota a Destra</button>
+      </div>
+      <div id="fb-compass" class="feedback" style="width:100%; max-width:450px; text-align:center;"></div>
+    </div>
+
+    <h3 style="color:var(--primary); margin-bottom:8px;">⏳ Macchina del Tempo dell'Orientamento</h3>
+    <p style="color:var(--muted); margin-bottom:14px;">Clicca su ogni strumento per mandarlo nel <strong>Passato</strong> o nel <strong>Presente</strong>:</p>
+    <div id="time-items" style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px;"></div>
+    <div class="time-grid">
+      <div style="background:#fffaf0; border:2px solid #dd6b20; border-radius:12px; padding:15px;">
+        <h4 style="color:#9c4221; margin-bottom:8px;">🕯️ NEL PASSATO (Senza navigatore)</h4>
+        <div id="bucket-past" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+      </div>
+      <div style="background:#ebf8ff; border:2px solid #3182ce; border-radius:12px; padding:15px;">
+        <h4 style="color:#2a4365; margin-bottom:8px;">📱 NEL PRESENTE</h4>
+        <div id="bucket-present" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+      </div>
+    </div>
+    <div id="fb-time" class="feedback"></div>
+  </section>
+
+  <!-- SEZIONE 5: QUADERNO BUCATO -->
+  <section id="sec-5" class="game-section">
+    <div class="section-header">
+      <h2>✏️ Gioco 5: Il Quaderno Bucato</h2>
+      <p>Seleziona una parola dalla scatola viola e poi clicca sullo spazio vuoto nella frase giusta!</p>
+    </div>
+
+    <div class="word-bank" id="word-bank"></div>
+    <div id="cloze-list"></div>
+    <div style="margin-top:16px; display:flex; gap:10px;">
+      <button class="btn btn-green" onclick="checkCloze()">✅ Controlla le frasi</button>
+      <button class="btn btn-outline" onclick="initCloze()">🔄 Svuota tutto</button>
+    </div>
+    <div id="fb-cloze" class="feedback"></div>
+  </section>
+
+  <!-- SEZIONE 6: SUPER QUIZ E DIPLOMA -->
+  <section id="sec-6" class="game-section">
+    <div class="section-header no-print">
+      <h2>🏆 Gioco 6: Super Quiz Finale & Diploma</h2>
+      <p>Rispondi alle 8 domande finali per completare tutte le sfide e stampare il tuo Diploma!</p>
+    </div>
+
+    <div id="final-quiz-container" class="no-print"></div>
+
+    <div class="diploma-box">
+      <div style="font-size:2.5rem; margin-bottom:6px;">🌍🏅🧭</div>
+      <h3>DIPLOMA DI PICCOLO GEOGRAFO</h3>
+      <p style="font-size:1.05rem; color:#744210;">Si certifica che l'esploratore / l'esploratrice</p>
+      <input type="text" id="student-name" class="name-input" placeholder="Scrivi qui il tuo nome...">
+      <p style="font-size:1.05rem; color:#744210; max-width:550px; margin:10px auto;">
+        ha completato con successo gli esercizi su <strong>il lavoro del geografo, gli ambienti naturali e antropici, la Mongolia, la Penisola Scandinava, l'Himalaya e l'orientamento</strong>!
+      </p>
+      <p style="font-size:1.2rem; font-weight:bold; color:#975a16; margin-top:14px;">
+        Punteggio ottenuto: <span id="diploma-stars">0</span> / 25 Stelle ⭐
+      </p>
+      <div class="no-print" style="margin-top:18px;">
+        <button class="btn btn-green" onclick="window.print()">🖨️ Stampa o Salva il Diploma</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  let stars = 0;
+  const earnedIds = new Set();
+
+  function addStar(id, count = 1) {
+    if (!earnedIds.has(id)) {
+      earnedIds.add(id);
+      stars += count;
+      document.getElementById('star-count').textContent = stars;
+      document.getElementById('diploma-stars').textContent = stars;
+      updateRank();
+      playTone(523.25, 0.1);
+      setTimeout(() => playTone(659.25, 0.15), 100);
+    }
+  }
+
+  function updateRank() {
+    const badge = document.getElementById('rank-badge');
+    if (stars >= 22) badge.textContent = "👑 Maestro Geografo";
+    else if (stars >= 15) badge.textContent = "🧭 Grande Viaggiatore";
+    else if (stars >= 8) badge.textContent = "🗺️ Giovane Cartografo";
+    else badge.textContent = "🌱 Apprendista Esploratore";
+  }
+
+  function playTone(freq, duration) {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.frequency.value = freq;
+      osc.type = 'sine';
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + duration);
+    } catch(e) {}
+  }
+
+  function openTab(num) {
+    document.querySelectorAll('.game-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('sec-' + num).classList.add('active');
+    document.querySelectorAll('.tab-btn')[num - 1].classList.add('active');
+  }
+
+  // --- GIOCO 1: IL GEOGRAFO ---
+  const correctPhases = [
+    "Esplora gli ambienti che ci circondano.",
+    "Osserva il paesaggio usando fotografie e carte geografiche.",
+    "Analizza le trasformazioni avvenute nel tempo.",
+    "Rappresenta le informazioni raccolte in mappe, tabelle e grafici."
+  ];
+  const shuffledPhases = [
+    correctPhases[2],
+    correctPhases[0],
+    correctPhases[3],
+    correctPhases[1]
+  ];
+  let chosenPhases = [];
+
+  function renderPhases() {
+    const pool = document.getElementById('phase-pool');
+    pool.innerHTML = '';
+    shuffledPhases.forEach((text, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'phase-chip' + (chosenPhases.includes(text) ? ' used' : '');
+      btn.textContent = text;
+      btn.onclick = () => selectPhase(text);
+      pool.appendChild(btn);
+    });
+    for (let i = 0; i < 4; i++) {
+      const slot = document.getElementById('slot-' + i);
+      if (chosenPhases[i]) {
+        slot.textContent = chosenPhases[i];
+        slot.style.color = 'var(--text)';
+        slot.style.fontWeight = '600';
+      } else {
+        slot.textContent = "Clicca la " + (i+1) + "ª fase...";
+        slot.style.color = 'var(--muted)';
+        slot.style.fontWeight = 'normal';
+      }
+    }
+  }
+
+  function selectPhase(text) {
+    if (chosenPhases.includes(text) || chosenPhases.length >= 4) return;
+    chosenPhases.push(text);
+    renderPhases();
+    if (chosenPhases.length === 4) {
+      const fb = document.getElementById('fb-phases');
+      const isRight = chosenPhases.every((val, i) => val === correctPhases[i]);
+      if (isRight) {
+        fb.className = 'feedback success';
+        fb.textContent = "🎉 Perfetto! Hai messo in ordine esatto tutte e 4 le fasi del lavoro del geografo! (+2 Stelle)";
+        addStar('g1-phases', 2);
+      } else {
+        fb.className = 'feedback error';
+        fb.textContent = "❌ Non è ancora l'ordine giusto: ricorda che prima si esplora, poi si osserva, poi si analizza e infine si rappresenta! Clicca su 'Ricomincia'.";
+      }
+    }
+  }
+
+  function resetPhases() {
+    chosenPhases = [];
+    document.getElementById('fb-phases').className = 'feedback';
+    renderPhases();
+  }
+
+  const tfQuestions = [
+    { q: "La geografia è la scienza che studia la Terra, gli ambienti e come le persone li trasformano.", ans: true },
+    { q: "Lo studioso che si occupa dello studio della geografia si chiama astronomo.", ans: false },
+    { q: "Il geografo rappresenta le informazioni in mappe, tabelle e grafici.", ans: true }
+  ];
+
+  function renderTF() {
+    const cont = document.getElementById('tf-container');
+    tfQuestions.forEach((item, i) => {
+      const div = document.createElement('div');
+      div.className = 'tf-item';
+      div.innerHTML = `
+        <span>${item.q}</span>
+        <div class="tf-btns">
+          <button class="tf-btn" id="tf-${i}-t" onclick="answerTF(${i}, true)">VERO</button>
+          <button class="tf-btn" id="tf-${i}-f" onclick="answerTF(${i}, false)">FALSO</button>
+        </div>
+      `;
+      cont.appendChild(div);
+    });
+  }
+
+  function answerTF(idx, choice) {
+    const item = tfQuestions[idx];
+    const btnT = document.getElementById(`tf-${idx}-t`);
+    const btnF = document.getElementById(`tf-${idx}-f`);
+    btnT.className = 'tf-btn';
+    btnF.className = 'tf-btn';
+    if (choice === item.ans) {
+      (choice ? btnT : btnF).classList.add('correct');
+      addStar('g1-tf-' + idx, 1);
+    } else {
+      (choice ? btnT : btnF).classList.add('wrong');
+    }
+  }
+
+  // --- GIOCO 2: NATURALE O ANTROPICO ---
+  const sortItems = [
+    { name: "Una foresta", emoji: "🌲", type: "naturale" },
+    { name: "Un ponte", emoji: "🌉", type: "antropico" },
+    { name: "Un deserto", emoji: "🏜️", type: "naturale" },
+    { name: "Una scuola", emoji: "🏫", type: "antropico" },
+    { name: "I fiordi", emoji: "🌊", type: "naturale" },
+    { name: "Una strada", emoji: "🛣️", type: "antropico" },
+    { name: "L'aurora boreale", emoji: "🌌", type: "naturale" },
+    { name: "Una casa", emoji: "🏠", type: "antropico" },
+    { name: "Un ghiacciaio", emoji: "🧊", type: "naturale" },
+    { name: "Gli uffici", emoji: "🏢", type: "antropico" },
+    { name: "Un fiume", emoji: "🏞️", type: "naturale" },
+    { name: "Montagne alte", emoji: "🏔️", type: "naturale" }
+  ];
+  let sortIdx = 0;
+
+  function updateSortCard() {
+    if (sortIdx >= sortItems.length) {
+      document.getElementById('sort-emoji').textContent = "🏆";
+      document.getElementById('sort-word').textContent = "Hai smistato tutti gli elementi!";
+      document.getElementById('fb-sort').className = 'feedback success';
+      document.getElementById('fb-sort').textContent = "🌟 Bravissimo! Sai distinguere perfettamente gli elementi naturali da quelli antropici! (+3 Stelle)";
+      addStar('g2-sort', 3);
+      return;
+    }
+    const cur = sortItems[sortIdx];
+    document.getElementById('sort-emoji').textContent = cur.emoji;
+    document.getElementById('sort-word').textContent = cur.name;
+    document.getElementById('sort-progress').textContent = sortIdx + 1;
+  }
+
+  function checkSort(bucket) {
+    if (sortIdx >= sortItems.length) return;
+    const cur = sortItems[sortIdx];
+    const fb = document.getElementById('fb-sort');
+    if (cur.type === bucket) {
+      fb.className = 'feedback';
+      const tag = document.createElement('span');
+      tag.className = 'mini-tag';
+      tag.textContent = cur.emoji + ' ' + cur.name;
+      document.getElementById('list-' + bucket).appendChild(tag);
+      sortIdx++;
+      updateSortCard();
+    } else {
+      fb.className = 'feedback error';
+      fb.textContent = `❌ Ops! "${cur.name}" è stato creato ${cur.type === 'naturale' ? 'dalla natura (Naturale)' : "dall'uomo (Antropico)"}. Riprova!`;
+    }
+  }
+
+  // --- GIOCO 3: ESPLORATORI DEL MONDO ---
+  const explorerQs = [
+    {
+      badge: "Steppa e Nomadi della Mongolia",
+      badgeClass: "badge-mongolia",
+      q: "⛺ Come si chiamano le case tipiche dei nomadi della Mongolia?",
+      opts: ["Igloo", "Yurta", "Capanna di mattoni"],
+      ans: 1
+    },
+    {
+      badge: "Steppa e Nomadi della Mongolia",
+      badgeClass: "badge-mongolia",
+      q: "🧱 Perché i nomadi della Mongolia non hanno case come le nostre?",
+      opts: ["Perché non esistono i mattoni e perché sono nomadi", "Perché fa troppo caldo tutto l'anno", "Perché vivono solo sulle barche"],
+      ans: 0
+    },
+    {
+      badge: "Steppa e Nomadi della Mongolia",
+      badgeClass: "badge-mongolia",
+      q: "🔥 Cosa usano nella steppa per riscaldarsi e per cucinare?",
+      opts: ["Il gas di città", "Lo sterco essiccato dei cammelli", "I pannelli solari"],
+      ans: 1
+    },
+    {
+      badge: "Steppa e Nomadi della Mongolia",
+      badgeClass: "badge-mongolia",
+      q: "🥛 Cosa c'è alla base dell'alimentazione dei nomadi della Mongolia?",
+      opts: ["Pesce e frutti tropicali", "La carne di alcuni animali e il latte", "Solo pasta e pane"],
+      ans: 1
+    },
+    {
+      badge: "Penisola Scandinava",
+      badgeClass: "badge-scandinavia",
+      q: "🌑 Perché nella Penisola Scandinava vivere con tante ore di luce o di buio influenza l'uomo?",
+      opts: ["Nel buio non si vede bene la strada, il buio rende tristi e con troppa luce è difficile dormire", "Perché cambiano colore i capelli", "Non influenza affatto le persone"],
+      ans: 0
+    },
+    {
+      badge: "Penisola Scandinava",
+      badgeClass: "badge-scandinavia",
+      q: "🌌 Quali sono gli elementi naturali tipici della Penisola Scandinava studiati sul quaderno?",
+      opts: ["Deserto, palme e vulcani", "Neve, aurora boreale e fiordi", "Savana, leoni e baobab"],
+      ans: 1
+    },
+    {
+      badge: "L'Himalaya",
+      badgeClass: "badge-himalaya",
+      q: "🏔️ Sull'Himalaya, quali elementi sono naturali e quali antropici?",
+      opts: ["Naturali: neve, fiume, ghiacciaio, montagne alte — Antropici: casa, ponte, scuola", "Naturali: ponte e scuola — Antropici: neve e fiume", "Sono tutti elementi antropici"],
+      ans: 0
+    }
+  ];
+
+  function renderExplorer() {
+    const cont = document.getElementById('explorer-container');
+    explorerQs.forEach((item, qIdx) => {
+      const card = document.createElement('div');
+      card.className = 'explorer-card';
+      let optsHtml = item.opts.map((o, oIdx) =>
+        `<button class="opt-btn" id="exp-${qIdx}-${oIdx}" onclick="checkExplorer(${qIdx}, ${oIdx})">${o}</button>`
+      ).join('');
+      card.innerHTML = `
+        <span class="explorer-badge ${item.badgeClass}">${item.badge}</span>
+        <div style="font-weight:700; font-size:1.05rem;">${item.q}</div>
+        <div class="opt-grid">${optsHtml}</div>
+      `;
+      cont.appendChild(card);
+    });
+  }
+
+  function checkExplorer(qIdx, oIdx) {
+    const item = explorerQs[qIdx];
+    const btn = document.getElementById(`exp-${qIdx}-${oIdx}`);
+    if (oIdx === item.ans) {
+      btn.classList.add('right');
+      addStar('g3-' + qIdx, 1);
+    } else {
+      btn.classList.add('wrong');
+    }
+  }
+
+  // --- GIOCO 4: BUSSOLA E TEMPO ---
+  let needleAngle = 135;
+  function rotateNeedle(deg) {
+    needleAngle = (needleAngle + deg + 360) % 360;
+    document.getElementById('compass-needle').style.transform = `rotate(${needleAngle}deg)`;
+  }
+
+  function checkCompass() {
+    const fb = document.getElementById('fb-compass');
+    if (needleAngle === 0) {
+      fb.className = 'feedback success';
+      fb.textContent = "🧭 Esatto! L'ago rosso della bussola indica sempre il Nord (come la Stella Polare)! (+2 Stelle)";
+      addStar('g4-compass', 2);
+    } else {
+      fb.className = 'feedback error';
+      fb.textContent = "🔄 Non ancora! Continua a ruotare finché la punta rossa non è dritta sulla lettera N.";
+    }
+  }
+
+  const timeTools = [
+    { name: "🧭 Bussola", era: "past" },
+    { name: "📱 Navigatore", era: "present" },
+    { name: "☀️ Il Sole", era: "past" },
+    { name: "🗺️ Carte geografiche", era: "present" },
+    { name: "⭐ Stella Polare / Stelle", era: "past" },
+    { name: "🌙 La Luna", era: "past" },
+    { name: "📜 Le Mappe", era: "past" }
+  ];
+  let selectedTimeTool = null;
+  let placedTimeCount = 0;
+
+  function renderTimeGame() {
+    const pool = document.getElementById('time-items');
+    pool.innerHTML = '';
+    timeTools.forEach((t, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'phase-chip';
+      btn.id = 'ttool-' + idx;
+      btn.textContent = t.name;
+      btn.onclick = () => {
+        selectedTimeTool = idx;
+        document.querySelectorAll('#time-items .phase-chip').forEach(b => b.style.background = 'white');
+        btn.style.background = '#fefcbf';
+      };
+      pool.appendChild(btn);
+    });
+
+    document.getElementById('bucket-past').parentElement.onclick = () => placeTimeTool('past');
+    document.getElementById('bucket-present').parentElement.onclick = () => placeTimeTool('present');
+  }
+
+  function placeTimeTool(era) {
+    if (selectedTimeTool === null) return;
+    const tool = timeTools[selectedTimeTool];
+    const btn = document.getElementById('ttool-' + selectedTimeTool);
+    if (btn.classList.contains('used')) return;
+
+    const fb = document.getElementById('fb-time');
+    if (tool.era === era) {
+      btn.classList.add('used');
+      btn.style.background = 'white';
+      const tag = document.createElement('span');
+      tag.className = 'mini-tag';
+      tag.textContent = tool.name;
+      document.getElementById('bucket-' + era).appendChild(tag);
+      selectedTimeTool = null;
+      placedTimeCount++;
+      fb.className = 'feedback';
+      if (placedTimeCount === timeTools.length) {
+        fb.className = 'feedback success';
+        fb.textContent = "🎉 Ottimo lavoro! Hai classificato tutti gli strumenti dell'orientamento! (+2 Stelle)";
+        addStar('g4-time', 2);
+      }
+    } else {
+      fb.className = 'feedback error';
+      fb.textContent = `❌ Riprova! Clicca sull'altro riquadro per posizionare "${tool.name}".`;
+    }
+  }
+
+  // --- GIOCO 5: QUADERNO BUCATO ---
+  const clozeData = [
+    { before: "1. L'ambiente è lo ", answer: "spazio", after: " che ci circonda." },
+    { before: "2. Gli ambienti ", answer: "naturali", after: " sono paesaggi formati solo dalla natura." },
+    { before: "3. Gli ambienti ", answer: "antropici", after: " sono paesaggi modificati o costruiti dall'uomo." },
+    { before: "4. Le case tipiche dei nomadi della Mongolia si chiamano ", answer: "yurta", after: "." },
+    { before: "5. Nella Penisola Scandinava si possono ammirare neve, fiordi e ", answer: "aurora boreale", after: "." },
+    { before: "6. Nel passato ci si orientava senza ", answer: "navigatore", after: "." }
+  ];
+  let selectedBankWord = null;
+  let userCloze = Array(clozeData.length).fill(null);
+
+  function initCloze() {
+    userCloze = Array(clozeData.length).fill(null);
+    selectedBankWord = null;
+    document.getElementById('fb-cloze').className = 'feedback';
+    renderCloze();
+  }
+
+  function renderCloze() {
+    const bank = document.getElementById('word-bank');
+    const words = ["antropici", "spazio", "yurta", "navigatore", "naturali", "aurora boreale"];
+    bank.innerHTML = '';
+    words.forEach(w => {
+      const btn = document.createElement('button');
+      btn.className = 'bank-word' + (selectedBankWord === w ? ' selected' : '') + (userCloze.includes(w) ? ' used' : '');
+      btn.textContent = w;
+      btn.onclick = () => {
+        selectedBankWord = w;
+        renderCloze();
+      };
+      bank.appendChild(btn);
+    });
+
+    const list = document.getElementById('cloze-list');
+    list.innerHTML = '';
+    clozeData.forEach((item, idx) => {
+      const div = document.createElement('div');
+      div.className = 'cloze-sentence';
+      const val = userCloze[idx];
+      div.innerHTML = `
+        ${item.before}
+        <span class="blank-slot ${val ? 'filled' : ''}" onclick="fillBlank(${idx})">${val || '_______'}</span>
+        ${item.after}
+      `;
+      list.appendChild(div);
+    });
+  }
+
+  function fillBlank(idx) {
+    if (selectedBankWord) {
+      userCloze[idx] = selectedBankWord;
+      selectedBankWord = null;
+      renderCloze();
+    } else if (userCloze[idx]) {
+      userCloze[idx] = null;
+      renderCloze();
+    }
+  }
+
+  function checkCloze() {
+    const fb = document.getElementById('fb-cloze');
+    if (userCloze.includes(null)) {
+      fb.className = 'feedback error';
+      fb.textContent = "⚠️ Completa prima tutti gli spazi vuoti!";
+      return;
+    }
+    const allCorrect = clozeData.every((item, idx) => item.answer === userCloze[idx]);
+    if (allCorrect) {
+      fb.className = 'feedback success';
+      fb.textContent = "🌟 Straordinario! Tutte le frasi del quaderno sono complete e corrette! (+3 Stelle)";
+      addStar('g5-cloze', 3);
+    } else {
+      fb.className = 'feedback error';
+      fb.textContent = "❌ C'è qualche parola fuori posto: clicca su una parola inserita per toglierla e riprova!";
+    }
+  }
+
+  // --- GIOCO 6: SUPER QUIZ FINALE ---
+  const finalQuiz = [
+    { q: "Qual è la 2ª fase del lavoro del geografo?", opts: ["Esplora gli ambienti", "Osserva il paesaggio usando fotografie e carte geografiche", "Rappresenta in tabelle e grafici"], ans: 1 },
+    { q: "Quale di questi è un ambiente naturale?", opts: ["Una foresta", "Un ponte", "Una strada"], ans: 0 },
+    { q: "Cosa usano i nomadi della Mongolia per riscaldarsi e cucinare?", opts: ["Legna di abete", "Lo sterco essiccato dei cammelli", "Il carbone"], ans: 1 },
+    { q: "Perché nella Penisola Scandinava a volte è difficile dormire?", opts: ["Perché c'è troppa luce", "Perché ci sono troppe scuole", "Perché non c'è la luna"], ans: 0 },
+    { q: "Quali elementi antropici troviamo nel paesaggio dell'Himalaya sul quaderno?", opts: ["Neve, fiume, ghiacciaio", "Casa, ponte, scuola", "Case e uffici"], ans: 1 },
+    { q: "Quali elementi antropici troviamo invece nella Penisola Scandinava sul quaderno?", opts: ["Case, uffici", "Casa, ponte, scuola", "Yurta"], ans: 0 },
+    { q: "Cosa usiamo oggi nel presente per orientarci facilmente?", opts: ["Solo la Stella Polare", "Il navigatore e le carte geografiche", "Lo sterco essiccato"], ans: 1 },
+    { q: "Quale astro ci aiuta ad orientarci di giorno nel passato?", opts: ["La Luna", "Il Sole", "La Stella Polare"], ans: 1 }
+  ];
+
+  function renderFinalQuiz() {
+    const cont = document.getElementById('final-quiz-container');
+    finalQuiz.forEach((item, qIdx) => {
+      const card = document.createElement('div');
+      card.className = 'explorer-card';
+      let optsHtml = item.opts.map((o, oIdx) =>
+        `<button class="opt-btn" id="fq-${qIdx}-${oIdx}" onclick="checkFinal(${qIdx}, ${oIdx})">${o}</button>`
+      ).join('');
+      card.innerHTML = `
+        <div style="font-weight:700; color:var(--primary); margin-bottom:6px;">Domanda ${qIdx + 1} di 8</div>
+        <div style="font-weight:700; font-size:1.05rem;">${item.q}</div>
+        <div class="opt-grid">${optsHtml}</div>
+      `;
+      cont.appendChild(card);
+    });
+  }
+
+  function checkFinal(qIdx, oIdx) {
+    const item = finalQuiz[qIdx];
+    const btn = document.getElementById(`fq-${qIdx}-${oIdx}`);
+    if (oIdx === item.ans) {
+      btn.classList.add('right');
+      addStar('g6-' + qIdx, 1);
+    } else {
+      btn.classList.add('wrong');
+    }
+  }
+
+  // Avvio iniziale
+  renderPhases();
+  renderTF();
+  updateSortCard();
+  renderExplorer();
+  renderTimeGame();
+  initCloze();
+  renderFinalQuiz();
+</script>
+
+</body>
+</html>
