@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SFIDA DI ANALISI GRAMMATICALE • CLASSE 3ª</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f0f4f8;
+      color: #0f172a;
+      margin: 0;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      width: 100%;
+      max-width: 1120px;
+      background: #ffffff;
+      padding: 14px 24px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    header h1 {
+      font-size: 20px;
+      margin: 0;
+      color: #1e293b;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    header .subtitle {
+      font-size: 13px;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .score-board {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .score-pill {
+      background: #eff6ff;
+      border: 2px solid #93c5fd;
+      color: #1e3a8a;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 15px;
+    }
+    .btn-new {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: transform 0.1s, background 0.15s;
+    }
+    .btn-new:hover {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 20px 24px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    }
+
+    .level-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .level-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lvl-btn {
+      padding: 7px 14px;
+      border-radius: 9px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      font-weight: bold;
+      font-size: 13px;
+      color: #334155;
+      cursor: pointer;
+    }
+    .lvl-btn.active {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #ffffff;
+    }
+
+    /* FRASE GENERATA CON PAROLE CLICCABILI */
+    .sentence-box {
+      background: #f8fafc;
+      border: 2.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      min-height: 110px;
+    }
+
+    .word-chip {
+      font-size: 30px;
+      font-weight: bold;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 3px solid #94a3b8;
+      color: #0f172a;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.05);
+    }
+    .word-chip:hover {
+      transform: translateY(-2px);
+      border-color: #2563eb;
+    }
+    .word-chip.active {
+      border-color: #2563eb;
+      background: #eff6ff;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.25);
+    }
+    .word-chip.done {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+    }
+    .word-chip .badge-ok {
+      position: absolute;
+      top: -10px;
+      right: -8px;
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 12px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 2px solid #ffffff;
+    }
+
+    /* AREA DI ANALISI DELLA PAROLA SELEZIONATA */
+    .analyzer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .target-word-banner {
+      font-size: 16px;
+      font-weight: bold;
+      color: #475569;
+    }
+    .target-word-banner span {
+      font-size: 28px;
+      color: #2563eb;
+      background: #eff6ff;
+      padding: 4px 14px;
+      border-radius: 10px;
+      border: 2px solid #93c5fd;
+      margin-left: 8px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .step-card {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .step-card.hidden {
+      display: none;
+    }
+    .step-title {
+      font-size: 12.5px;
+      font-weight: bold;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    .opt-btn {
+      padding: 10px 12px;
+      font-size: 14.5px;
+      font-weight: bold;
+      border: 2px solid #cbd5e1;
+      border-radius: 9px;
+      background: #ffffff;
+      color: #1e293b;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.12s;
+    }
+    .opt-btn:hover {
+      border-color: #3b82f6;
+      background: #f1f5f9;
+    }
+    .opt-btn.selected {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .action-footer {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .btn-check {
+      background: #16a34a;
+      color: #ffffff;
+      border: none;
+      padding: 13px 26px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 10px rgba(22, 163, 74, 0.25);
+    }
+    .btn-check:hover {
+      background: #15803d;
+    }
+    .btn-check:disabled {
+      background: #94a3b8;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .feedback-box {
+      flex-grow: 1;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: bold;
+      display: none;
+    }
+    .feedback-ok {
+      display: block;
+      background: #dcfce7;
+      border: 2px solid #22c55e;
+      color: #14532d;
+    }
+    .feedback-err {
+      display: block;
+      background: #fef2f2;
+      border: 2px solid #ef4444;
+      color: #991b1b;
+    }
+
+    .celebration {
+      background: #fef9c3;
+      border: 3px solid #eab308;
+      color: #713f12;
+      padding: 16px;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      margin-top: 14px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>ANALISI GRAMMATICALE IN GIOCO &bull; CLASSE 3ª</h1>
+      <div class="subtitle">L'APP INVENTA LA FRASE, I BAMBINI SCOPRONO OGNI PAROLA!</div>
+    </div>
+    <div class="score-board">
+      <div class="score-pill" id="scorePill">⭐ PUNTI: 0</div>
+      <button class="btn-new" onclick="generateNewSentence()">🎲 NUOVA FRASE</button>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- 1. LIVELLO E FRASE GENERATA -->
+    <div class="panel">
+      <div class="level-bar">
+        <div class="level-btns">
+          <button class="lvl-btn active" id="lvl1" onclick="setLevel(1)">LIVELLO 1: ARTICOLI + NOMI + VERBO</button>
+          <button class="lvl-btn" id="lvl2" onclick="setLevel(2)">LIVELLO 2: + NOMI PROPRI E AGGETTIVI</button>
+        </div>
+        <div style="font-size:13px; font-weight:bold; color:#475569;" id="progressText">PAROLE ANALIZZATE: 0 / 0</div>
+      </div>
+
+      <div class="sentence-box" id="sentenceBox"></div>
+
+      <div class="celebration" id="celebrationBanner">
+        🎉 BRAVISSIMI! AVETE ANALIZZATO TUTTA LA FRASE! PREMETE «NUOVA FRASE» PER CONTINUARE!
+      </div>
+    </div>
+
+    <!-- 2. SCHEDA INTERATTIVA PER ANALIZZARE LA PAROLA CLICCATA -->
+    <div class="panel" id="analyzerPanel">
+      <div class="analyzer-header">
+        <div class="target-word-banner">
+          PAROLA SELEZIONATA: <span id="selectedWordText">—</span>
+        </div>
+        <div style="font-size:13px; color:#64748b; font-weight:bold;">
+          SCEGLI LE CARATTERISTICHE QUI SOTTO E POI CLICCA «CONTROLLA»
+        </div>
+      </div>
+
+      <div class="steps-grid">
+        <!-- PASSO 1: PARTE DEL DISCORSO -->
+        <div class="step-card" id="cardPos">
+          <div class="step-title">1. CHE PAROLA È?</div>
+          <button class="opt-btn" data-group="pos" data-val="articolo" onclick="pick('pos', 'articolo')">ARTICOLO</button>
+          <button class="opt-btn" data-group="pos" data-val="nome" onclick="pick('pos', 'nome')">NOME</button>
+          <button class="opt-btn" data-group="pos" data-val="verbo" onclick="pick('pos', 'verbo')">VERBO (AZIONE)</button>
+          <button class="opt-btn" id="btnAdjOpt" data-group="pos" data-val="aggettivo" onclick="pick('pos', 'aggettivo')">AGGETTIVO QUALIFICATIVO</button>
+        </div>
+
+        <!-- PASSO 2: TIPO DI ARTICOLO O TIPO DI NOME -->
+        <div class="step-card hidden" id="cardSubType">
+          <div class="step-title" id="subTypeTitle">2. SPECIFICA MEGLIO</div>
+          <div id="subTypeButtons" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+
+        <!-- PASSO 3: GENERE -->
+        <div class="step-card hidden" id="cardGender">
+          <div class="step-title">3. GENERE</div>
+          <button class="opt-btn" data-group="gender" data-val="maschile" onclick="pick('gender', 'maschile')">MASCHILE</button>
+          <button class="opt-btn" data-group="gender" data-val="femminile" onclick="pick('gender', 'femminile')">FEMMINILE</button>
+        </div>
+
+        <!-- PASSO 4: NUMERO (E TEMPO PER VERBI) -->
+        <div class="step-card hidden" id="cardNumber">
+          <div class="step-title" id="numberTitle">4. NUMERO</div>
+          <button class="opt-btn" data-group="number" data-val="singolare" onclick="pick('number', 'singolare')">SINGOLARE</button>
+          <button class="opt-btn" data-group="number" data-val="plurale" onclick="pick('number', 'plurale')">PLURALE</button>
+        </div>
+
+        <!-- PASSO EXTRA PER VERBI: TEMPO -->
+        <div class="step-card hidden" id="cardTense">
+          <div class="step-title">2. TEMPO DEL VERBO</div>
+          <button class="opt-btn" data-group="tense" data-val="presente" onclick="pick('tense', 'presente')">PRESENTE (ORA)</button>
+          <button class="opt-btn" data-group="tense" data-val="passato" onclick="pick('tense', 'passato')">PASSATO (PRIMA)</button>
+          <button class="opt-btn" data-group="tense" data-val="futuro" onclick="pick('tense', 'futuro')">FUTURO (POI)</button>
+        </div>
+      </div>
+
+      <div class="action-footer">
+        <button class="btn-check" id="btnCheck" onclick="checkAnswer()">✔️ CONTROLLA RISPOSTA</button>
+        <div class="feedback-box" id="feedbackBox"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // BANCA LESSICALE PER GENERAZIONE COMBINATORIA DI FRASI SEMPRE DIVERSE
+    const SUBJECTS_COMMON = [
+      { artDet: "Il", artInd: "Un", noun: "gatto", gender: "maschile", number: "singolare", adj: { m_sg: "nero", f_sg: "nera", m_pl: "neri", f_pl: "nere" }, verbIdx: 0 },
+      { artDet: "I", artInd: "Dei", noun: "gatti", gender: "maschile", number: "plurale", adj: { m_sg: "curioso", f_sg: "curiosa", m_pl: "curiosi", f_pl: "curiose" }, verbIdx: 0 },
+      { artDet: "La", artInd: "Una", noun: "bambina", gender: "femminile", number: "singolare", adj: { m_sg: "allegro", f_sg: "allegra", m_pl: "allegri", f_pl: "allegre" }, verbIdx: 1 },
+      { artDet: "Le", artInd: "Delle", noun: "bambine", gender: "femminile", number: "plurale", adj: { m_sg: "attento", f_sg: "attenta", m_pl: "attenti", f_pl: "attente" }, verbIdx: 1 },
+      { artDet: "Lo", artInd: "Uno", noun: "scoiattolo", gender: "maschile", number: "singolare", adj: { m_sg: "veloce", f_sg: "veloce", m_pl: "veloci", f_pl: "veloci" }, verbIdx: 2 },
+      { artDet: "Gli", artInd: "Degli", noun: "scoiattoli", gender: "maschile", number: "plurale", adj: { m_sg: "agile", f_sg: "agile", m_pl: "agili", f_pl: "agili" }, verbIdx: 2 },
+      { artDet: "La", artInd: "Una", noun: "maestra", gender: "femminile", number: "singolare", adj: { m_sg: "gentile", f_sg: "gentile", m_pl: "gentili", f_pl: "gentili" }, verbIdx: 3 },
+      { artDet: "Il", artInd: "Un", noun: "nonno", gender: "maschile", number: "singolare", adj: { m_sg: "felice", f_sg: "felice", m_pl: "felici", f_pl: "felici" }, verbIdx: 4 }
+    ];
+
+    const SUBJECTS_PROPER = [
+      { noun: "Luca", gender: "maschile", number: "singolare", verbIdx: 1 },
+      { noun: "Giulia", gender: "femminile", number: "singolare", verbIdx: 1 },
+      { noun: "Marco", gender: "maschile", number: "singolare", verbIdx: 3 },
+      { noun: "Sofia", gender: "femminile", number: "singolare", verbIdx: 4 },
+      { noun: "Matteo", gender: "maschile", number: "singolare", verbIdx: 2 }
+    ];
+
+    // Verbi e relativi oggetti coerenti
+    const VERB_FRAMES = [
+      // 0: gatto
+      {
+        forms: [
+          { sg: "osserva", pl: "osservano", tense: "presente" },
+          { sg: "osservò", pl: "osservarono", tense: "passato" },
+          { sg: "osserverà", pl: "osserveranno", tense: "futuro" }
+        ],
+        objects: [
+          { artDet: "il", artInd: "un", noun: "uccellino", gender: "maschile", number: "singolare", adj: "piccolo" },
+          { artDet: "la", artInd: "una", noun: "farfalla", gender: "femminile", number: "singolare", adj: "colorata" },
+          { artDet: "i", artInd: "dei", noun: "pesci", gender: "maschile", number: "plurale", adj: "rossi" }
+        ]
+      },
+      // 1: bambina / Luca / Giulia
+      {
+        forms: [
+          { sg: "legge", pl: "leggono", tense: "presente" },
+          { sg: "lesse", pl: "lessero", tense: "passato" },
+          { sg: "leggerà", pl: "leggeranno", tense: "futuro" }
+        ],
+        objects: [
+          { artDet: "il", artInd: "un", noun: "libro", gender: "maschile", number: "singolare", adj: "nuovo" },
+          { artDet: "la", artInd: "una", noun: "fiaba", gender: "femminile", number: "singolare", adj: "bella" },
+          { artDet: "le", artInd: "delle", noun: "storie", gender: "femminile", number: "plurale", adj: "divertenti" }
+        ]
+      },
+      // 2: scoiattolo / Matteo
+      {
+        forms: [
+          { sg: "raccoglie", pl: "raccolgono", tense: "presente" },
+          { sg: "raccolse", pl: "raccolsero", tense: "passato" },
+          { sg: "raccoglierà", pl: "raccoglieranno", tense: "futuro" }
+        ],
+        objects: [
+          { artDet: "le", artInd: "delle", noun: "noci", gender: "femminile", number: "plurale", adj: "buone" },
+          { artDet: "la", artInd: "una", noun: "pigna", gender: "femminile", number: "singolare", adj: "grande" },
+          { artDet: "i", artInd: "dei", noun: "fiori", gender: "maschile", number: "plurale", adj: "profumati" }
+        ]
+      },
+      // 3: maestra / Marco
+      {
+        forms: [
+          { sg: "prepara", pl: "preparano", tense: "presente" },
+          { sg: "preparò", pl: "prepararono", tense: "passato" },
+          { sg: "preparerà", pl: "prepareranno", tense: "futuro" }
+        ],
+        objects: [
+          { artDet: "la", artInd: "una", noun: "matita", gender: "femminile", number: "singolare", adj: "gialla" },
+          { artDet: "i", artInd: "dei", noun: "quaderni", gender: "maschile", number: "plurale", adj: "ordinati" },
+          { artDet: "lo", artInd: "uno", noun: "zaino", gender: "maschile", number: "singolare", adj: "azzurro" }
+        ]
+      },
+      // 4: nonno / Sofia
+      {
+        forms: [
+          { sg: "disegna", pl: "disegnano", tense: "presente" },
+          { sg: "disegnò", pl: "disegnarono", tense: "passato" },
+          { sg: "disegnerà", pl: "disegneranno", tense: "futuro" }
+        ],
+        objects: [
+          { artDet: "la", artInd: "una", noun: "casa", gender: "femminile", number: "singolare", adj: "accogliente" },
+          { artDet: "gli", artInd: "degli", noun: "alberi", gender: "maschile", number: "plurale", adj: "alti" },
+          { artDet: "il", artInd: "un", noun: "sole", gender: "maschile", number: "singolare", adj: "luminoso" }
+        ]
+      }
+    ];
+
+    let currentLevel = 1;
+    let currentWords = [];
+    let selectedWordIdx = 0;
+    let score = 0;
+    let userChoice = { pos: null, subType: null, gender: null, number: null, tense: null };
+
+    function randItem(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function setLevel(lvl) {
+      currentLevel = lvl;
+      document.getElementById('lvl1').classList.toggle('active', lvl === 1);
+      document.getElementById('lvl2').classList.toggle('active', lvl === 2);
+      document.getElementById('btnAdjOpt').style.display = lvl === 2 ? 'block' : 'none';
+      generateNewSentence();
+    }
+
+    function generateNewSentence() {
+      const words = [];
+      const useProperSubj = currentLevel === 2 && Math.random() < 0.45;
+      const useAdjObj = currentLevel === 2 && Math.random() < 0.6;
+
+      let subj;
+      if (useProperSubj) {
+        subj = randItem(SUBJECTS_PROPER);
+        words.push({
+          text: subj.noun,
+          pos: "nome",
+          subType: "proprio",
+          gender: subj.gender,
+          number: subj.number,
+          done: false
+        });
+      } else {
+        subj = randItem(SUBJECTS_COMMON);
+        const useInd = Math.random() < 0.4;
+        words.push({
+          text: useInd ? subj.artInd : subj.artDet,
+          pos: "articolo",
+          subType: useInd ? "indeterminativo" : "determinativo",
+          gender: subj.gender,
+          number: subj.number,
+          done: false
+        });
+        words.push({
+          text: subj.noun,
+          pos: "nome",
+          subType: "comune",
+          gender: subj.gender,
+          number: subj.number,
+          done: false
+        });
+      }
+
+      // Verbo
+      const frame = VERB_FRAMES[subj.verbIdx];
+      // Nel livello 1 usiamo soprattutto presente/passato; nel livello 2 tutti e tre i tempi
+      const availableTenses = currentLevel === 1 ? frame.forms.slice(0, 2) : frame.forms;
+      const chosenVerb = randItem(availableTenses);
+      const verbWord = subj.number === "plurale" ? chosenVerb.pl : chosenVerb.sg;
+
+      words.push({
+        text: verbWord,
+        pos: "verbo",
+        tense: chosenVerb.tense,
+        number: subj.number,
+        done: false
+      });
+
+      // Oggetto (Articolo + Nome [+ Aggettivo al livello 2])
+      const obj = randItem(frame.objects);
+      const useIndObj = Math.random() < 0.45;
+      words.push({
+        text: useIndObj ? obj.artInd : obj.artDet,
+        pos: "articolo",
+        subType: useIndObj ? "indeterminativo" : "determinativo",
+        gender: obj.gender,
+        number: obj.number,
+        done: false
+      });
+      words.push({
+        text: obj.noun,
+        pos: "nome",
+        subType: "comune",
+        gender: obj.gender,
+        number: obj.number,
+        done: false
+      });
+
+      if (useAdjObj) {
+        words.push({
+          text: obj.adj,
+          pos: "aggettivo",
+          gender: obj.gender,
+          number: obj.number,
+          done: false
+        });
+      }
+
+      currentWords = words;
+      selectedWordIdx = 0;
+      document.getElementById('celebrationBanner').style.display = 'none';
+      resetChoiceUI();
+      renderSentence();
+      selectWord(0);
+    }
+
+    function renderSentence() {
+      const box = document.getElementById('sentenceBox');
+      box.innerHTML = '';
+
+      currentWords.forEach((w, idx) => {
+        const chip = document.createElement('div');
+        chip.className = 'word-chip' + (idx === selectedWordIdx ? ' active' : '') + (w.done ? ' done' : '');
+        chip.textContent = w.text;
+
+        if (w.done) {
+          const badge = document.createElement('span');
+          badge.className = 'badge-ok';
+          badge.textContent = '✓';
+          chip.appendChild(badge);
+        }
+
+        chip.onclick = () => selectWord(idx);
+        box.appendChild(chip);
+      });
+
+      const doneCount = currentWords.filter(w => w.done).length;
+      document.getElementById('progressText').textContent = `PAROLE ANALIZZATE: ${doneCount} / ${currentWords.length}`;
+
+      if (doneCount === currentWords.length && currentWords.length > 0) {
+        document.getElementById('celebrationBanner').style.display = 'block';
+      }
+    }
+
+    function selectWord(idx) {
+      selectedWordIdx = idx;
+      const w = currentWords[idx];
+      document.getElementById('selectedWordText').textContent = w.text;
+      resetChoiceUI();
+      renderSentence();
+
+      if (w.done) {
+        // Mostra le risposte già trovate
+        pick('pos', w.pos);
+        if (w.subType) pick('subType', w.subType);
+        if (w.gender) pick('gender', w.gender);
+        if (w.number) pick('number', w.number);
+        if (w.tense) pick('tense', w.tense);
+        showFeedback(true, "PAROLA GIÀ ANALIZZATA CORRETTAMENTE! CLICCA UN'ALTRA PAROLA.");
+        document.getElementById('btnCheck').disabled = true;
+      } else {
+        document.getElementById('btnCheck').disabled = false;
+      }
+    }
+
+    function resetChoiceUI() {
+      userChoice = { pos: null, subType: null, gender: null, number: null, tense: null };
+      document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+      document.getElementById('cardSubType').classList.add('hidden');
+      document.getElementById('cardGender').classList.add('hidden');
+      document.getElementById('cardNumber').classList.add('hidden');
+      document.getElementById('cardTense').classList.add('hidden');
+      const fb = document.getElementById('feedbackBox');
+      fb.className = 'feedback-box';
+      fb.textContent = '';
+    }
+
+    function pick(group, val) {
+      userChoice[group] = val;
+
+      if (group === 'pos') {
+        userChoice.subType = null;
+        userChoice.gender = null;
+        userChoice.number = null;
+        userChoice.tense = null;
+
+        const subCard = document.getElementById('cardSubType');
+        const subTitle = document.getElementById('subTypeTitle');
+        const subBtns = document.getElementById('subTypeButtons');
+        const genderCard = document.getElementById('cardGender');
+        const numberCard = document.getElementById('cardNumber');
+        const tenseCard = document.getElementById('cardTense');
+
+        subCard.classList.add('hidden');
+        genderCard.classList.add('hidden');
+        numberCard.classList.add('hidden');
+        tenseCard.classList.add('hidden');
+
+        if (val === 'articolo') {
+          subTitle.textContent = "2. CHE TIPO DI ARTICOLO È?";
+          subBtns.innerHTML = `
+            <button class="opt-btn" data-group="subType" data-val="determinativo" onclick="pick('subType', 'determinativo')">DETERMINATIVO (IL, LO, LA, I, GLI, LE)</button>
+            <button class="opt-btn" data-group="subType" data-val="indeterminativo" onclick="pick('subType', 'indeterminativo')">INDETERMINATIVO (UN, UNO, UNA, DEI...)</button>
+          `;
+          subCard.classList.remove('hidden');
+          genderCard.classList.remove('hidden');
+          numberCard.classList.remove('hidden');
+        } else if (val === 'nome') {
+          subTitle.textContent = "2. CHE TIPO DI NOME È?";
+          subBtns.innerHTML = `
+            <button class="opt-btn" data-group="subType" data-val="comune" onclick="pick('subType', 'comune')">NOME COMUNE</button>
+            <button class="opt-btn" data-group="subType" data-val="proprio" onclick="pick('subType', 'proprio')">NOME PROPRIO (LETTERA MAIUSCOLA)</button>
+          `;
+          subCard.classList.remove('hidden');
+          genderCard.classList.remove('hidden');
+          numberCard.classList.remove('hidden');
+        } else if (val === 'aggettivo') {
+          genderCard.classList.remove('hidden');
+          numberCard.classList.remove('hidden');
+        } else if (val === 'verbo') {
+          tenseCard.classList.remove('hidden');
+          numberCard.classList.remove('hidden');
+        }
+      }
+
+      // Aggiorna stato visivo dei pulsanti selezionati
+      document.querySelectorAll('.opt-btn').forEach(btn => {
+        const g = btn.dataset.group;
+        const v = btn.dataset.val;
+        if (g && userChoice[g] === v) {
+          btn.classList.add('selected');
+        } else if (g) {
+          btn.classList.remove('selected');
+        }
+      });
+    }
+
+    function showFeedback(isOk, msg) {
+      const fb = document.getElementById('feedbackBox');
+      fb.className = 'feedback-box ' + (isOk ? 'feedback-ok' : 'feedback-err');
+      fb.textContent = msg;
+    }
+
+    function checkAnswer() {
+      const w = currentWords[selectedWordIdx];
+      if (!userChoice.pos) {
+        showFeedback(false, "⚠️ SCEGLI PRIMA CHE TIPO DI PAROLA È (RIQUADRO 1)!");
+        return;
+      }
+
+      if (userChoice.pos !== w.pos) {
+        showFeedback(false, `❌ NON PROPRIO! OSSERVA BENE «${w.text}»: È UN ${w.pos.toUpperCase()}? RIPROVA!`);
+        return;
+      }
+
+      if (w.pos === 'articolo' || w.pos === 'nome') {
+        if (!userChoice.subType || !userChoice.gender || !userChoice.number) {
+          showFeedback(false, "⚠️ COMPLETA TUTTI I RIQUADRI (TIPO, GENERE E NUMERO) PRIMA DI CONTROLLARE!");
+          return;
+        }
+        if (userChoice.subType !== w.subType) {
+          showFeedback(false, `❌ QUASI! È UN ${w.pos.toUpperCase()}, MA CONTROLLA SE È ${w.subType.toUpperCase()}!`);
+          return;
+        }
+        if (userChoice.gender !== w.gender) {
+          showFeedback(false, `❌ CONTROLLA IL GENERE DI «${w.text}»: È MASCHILE O FEMMINILE?`);
+          return;
+        }
+        if (userChoice.number !== w.number) {
+          showFeedback(false, `❌ CONTROLLA IL NUMERO DI «${w.text}»: È UNO SOLO (SINGOLARE) O SONO TANTI (PLURALE)?`);
+          return;
+        }
+      } else if (w.pos === 'aggettivo') {
+        if (!userChoice.gender || !userChoice.number) {
+          showFeedback(false, "⚠️ SCEGLI GENERE E NUMERO DELL'AGGETTIVO!");
+          return;
+        }
+        if (userChoice.gender !== w.gender || userChoice.number !== w.number) {
+          showFeedback(false, "❌ RICORDA: L'AGGETTIVO PRENDE LO STESSO GENERE E NUMERO DEL NOME A CUI SI RIFERISCE!");
+          return;
+        }
+      } else if (w.pos === 'verbo') {
+        if (!userChoice.tense || !userChoice.number) {
+          showFeedback(false, "⚠️ SCEGLI IL TEMPO E IL NUMERO DEL VERBO!");
+          return;
+        }
+        if (userChoice.tense !== w.tense) {
+          showFeedback(false, `❌ QUANDO SUCCEDE L'AZIONE «${w.text}»? ORA (PRESENTE), PRIMA (PASSATO) O POI (FUTURO)?`);
+          return;
+        }
+        if (userChoice.number !== w.number) {
+          showFeedback(false, "❌ CHI FA L'AZIONE? UNA PERSONA SOLA (SINGOLARE) O TANTE PERSONE (PLURALE)?");
+          return;
+        }
+      }
+
+      // Risposta esatta!
+      w.done = true;
+      score += 10;
+      document.getElementById('scorePill').textContent = `⭐ PUNTI: ${score}`;
+      showFeedback(true, `🌟 PERFETTO! «${w.text}» È ANALIZZATA BENE (+10 PUNTI)!`);
+      renderSentence();
+
+      // Passa automaticamente alla prossima parola non ancora completata dopo un breve istante
+      const nextIdx = currentWords.findIndex(item => !item.done);
+      if (nextIdx !== -1) {
+        setTimeout(() => selectWord(nextIdx), 1100);
+      }
+    }
+
+    // Avvio iniziale
+    setLevel(1);
+  </script>
+</body>
+</html>
